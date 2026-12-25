@@ -16,17 +16,17 @@
    ========================================================================= */
 :root {
   /* --- Colors, inspired by linen tablecloths and Serbian folk embroidery --- */
-  --color-bg:          #F3F5EF;
-  --color-bg-alt:      #E5ECE3;
-  --color-surface:     #FFFEFA;
-  --color-ink:         #25352D;
-  --color-ink-soft:    #58665F;
-  --color-border:      #D5DED5;
+  --color-bg:          #E4E8DE;
+  --color-bg-alt:      #D5DDD1;
+  --color-surface:     #F5F3EA;
+  --color-ink:         #26352D;
+  --color-ink-soft:    #4F5C53;
+  --color-border:      #BEC9BD;
 
-  --color-red:         #B34E3A;
-  --color-red-deep:    #913E30;
-  --color-sage:        #4F765F;
-  --color-gold:        #C49436;
+  --color-red:         #A84335;
+  --color-red-deep:    #873A2F;
+  --color-sage:        #42634F;
+  --color-gold:        #AE812E;
 
   /* --- Typography --- */
   --font-display: 'Fraunces', 'Georgia', serif;
@@ -122,7 +122,7 @@ button {
 .stitch-divider {
   height: 16px;
   width: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cg fill='none' stroke='%23A63D2F' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 8 L10 2 L14 8 L10 14 Z'/%3E%3Cpath d='M19 8 L23 3 M19 8 L23 13'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cg fill='none' stroke='%23A84335' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 8 L10 2 L14 8 L10 14 Z'/%3E%3Cpath d='M19 8 L23 3 M19 8 L23 13'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: center;
   opacity: 0.85;
@@ -649,7 +649,7 @@ main { flex: 1; }
    12. REFINED LAYOUT + RECIPE TOOLS
    ========================================================================= */
 .site-header {
-  background: rgba(243, 245, 239, 0.96);
+  background: rgba(228, 232, 222, 0.96);
   backdrop-filter: blur(14px);
 }
 
@@ -718,7 +718,7 @@ main { flex: 1; }
 }
 .category-card:hover {
   transform: translateY(-3px);
-  border-color: #B8C8B8;
+  border-color: #A7B6A6;
   box-shadow: var(--shadow-card);
 }
 .category-card .icon { margin: 0 0 18px; color: var(--color-sage); }
@@ -769,7 +769,7 @@ main { flex: 1; }
   font: inherit;
   font-size: 0.92rem;
 }
-.recipe-search input::placeholder { color: #7A857D; opacity: 1; }
+.recipe-search input::placeholder { color: #68756B; opacity: 1; }
 .saved-filter, .recipe-action {
   min-height: 44px;
   display: inline-flex;
@@ -826,8 +826,8 @@ main { flex: 1; }
   color: inherit;
 }
 .recipe-card-link:hover { color: inherit; }
-.recipe-card-media { background: #E8EEE7; }
-.recipe-card-media .placeholder-icon { color: #A7B7A9; }
+.recipe-card-media { background: #DCE3D8; }
+.recipe-card-media .placeholder-icon { color: #8E9E90; }
 .recipe-card-body { padding: 20px 20px 22px; }
 .recipe-card-body h3 { font-size: 1.26rem; }
 .recipe-card-body p { line-height: 1.55; }
@@ -849,7 +849,7 @@ main { flex: 1; }
   place-items: center;
   border: 1px solid rgba(37, 53, 45, 0.12);
   border-radius: 50%;
-  background: rgba(255, 254, 250, 0.94);
+  background: rgba(245, 243, 234, 0.96);
   color: var(--color-ink-soft);
   box-shadow: 0 2px 8px rgba(37, 53, 45, 0.1);
   transition: transform 0.18s ease, color 0.18s ease, background 0.18s ease;
@@ -864,9 +864,9 @@ main { flex: 1; }
 .recipe-title-block h1 { font-size: clamp(2.25rem, 5vw, 3.4rem); }
 .recipe-hero-media {
   border-radius: 6px;
-  background: #E8EEE7;
+  background: #DCE3D8;
 }
-.recipe-hero-media .placeholder-icon { color: #A7B7A9; }
+.recipe-hero-media .placeholder-icon { color: #8E9E90; }
 .recipe-actions {
   display: flex;
   justify-content: center;

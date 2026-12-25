@@ -174,7 +174,7 @@ const RECIPES = [
   },
   {
     id: "paprikas-pileci",
-    category: "main-dishes",
+    category: "soups-sauces",
     image: "",
     servings: "",
     sr: {
@@ -660,7 +660,7 @@ const RECIPES = [
   },
   {
     id: "pileci-saft",
-    category: "main-dishes",
+    category: "soups-sauces",
     image: "",
     servings: "",
     sr: {

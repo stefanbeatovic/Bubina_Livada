@@ -71,8 +71,8 @@ sections; if an English or Finnish translation is missing, the app falls
 back to the Serbian text and displays a notice.
 
 ### Current recipe collection
-The app currently contains 15 recipes: 10 main dishes, 1 sauce, and 4
-desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
+The app currently contains 15 recipes: 8 main dishes, 3 soups and sauces,
+and 4 desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
 project root for reference. Recipes that appear only in its contents list
 or lack complete preparation instructions have not been added yet. The
 existing zucchini fritters and Proja entries are already represented in
@@ -114,6 +114,7 @@ bubina-livada/
 ├── Recepti - Stefan.pdf   Source recipe document
 ├── bubina-livada.zip      Earlier project archive; the files in this folder are current
 ├── .gitignore             Excludes local OS/editor files
+├── render.yaml            Render static-site deployment blueprint
 ├── index.html              Home page
 ├── main-dishes.html        "Glavna jela" category page
 ├── soup-and-sauces.html    "Supe i sosovi" category page
@@ -146,17 +147,24 @@ const DEFAULT_LANG = "sr"; // change to "en" or "fi" if you ever want to
 
 ---
 
-## 7. Putting the site online (optional, for later)
+## 7. Deploying on Render
 
-The site currently runs locally. When you're ready to publish it online,
-two free, beginner-friendly options are:
+This is a static HTML, CSS, and JavaScript site, so it does not need a
+Node server or a React/TypeScript build. The root **`render.yaml`** is a
+Render Blueprint that publishes the project folder as a static site.
 
-- **GitHub Pages** — free hosting straight from a GitHub repository.
-- **Netlify** (drag-and-drop deploy) — you literally drag the
-  `bubina-livada` folder onto their site and it's online.
+1. Push the project to the `main` branch on GitHub.
+2. Sign in to [Render](https://dashboard.render.com/) and choose **New +**
+   → **Blueprint**.
+3. Connect the `stefanbeatovic/Bubina_Livada` GitHub repository and select
+   the branch containing `render.yaml` (`main`).
+4. Review the `bubina-livada` static-site service and create it.
+5. When the first deploy finishes, open the `onrender.com` URL shown in
+   the Render dashboard. Later commits to `main` deploy automatically.
 
-Both just need the folder as it is — no changes required to the files
-themselves.
+The site serves its existing `.html` pages directly; no rewrite rules or
+server-side runtime are required. For current Render settings, see the
+[Blueprint specification](https://render.com/docs/blueprint-spec).
 
 ---
 

@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: bubina-livada
+    runtime: static
+    branch: main
+    buildCommand: "echo 'No build step required'"
+    staticPublishPath: .
+    autoDeployTrigger: commit
