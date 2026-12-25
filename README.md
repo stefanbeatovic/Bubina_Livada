@@ -131,6 +131,7 @@ bubina-livada/
 │   └── app.js               Site logic (you shouldn't need to touch this)
 └── images/
     ├── favicon.svg          Browser tab icon (placeholder)
+   ├── home-table.jpg       Homepage food photograph
     ├── logo/                 Put your source logo file here
     └── recipes/              Put recipe photos here
 ```
