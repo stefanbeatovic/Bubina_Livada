@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubina Livada</title>
+  <meta name="description" content="Bubina Livada — porodična kuvarska sveska sa receptima za glavna jela, supe, sosove i deserte.">
+
+  <!-- FAVICON: replace images/favicon.svg with your own once you have a logo -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ===================== HEADER (same on every page) ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Bubina Livada">
+        <!--
+          LOGO: once you have a logo image ready, replace the line below with:
+            <img src="images/logo.png" alt="Bubina Livada" class="logo-img">
+          Put the logo file inside the images folder first.
+        -->
+        <span class="logo-text" data-i18n="siteName">Bubina Livada</span>
+      </a>
+      <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html" data-nav="home" data-i18n="nav_home">Početna</a></li>
+          <li><a href="main-dishes.html" data-nav="main-dishes" data-i18n="nav_main">Glavna jela</a></li>
+          <li><a href="soup-and-sauces.html" data-nav="soups-sauces" data-i18n="nav_soups">Supe i sosovi</a></li>
+          <li><a href="desserts.html" data-nav="desserts" data-i18n="nav_desserts">Deserti i slatkiši</a></li>
+          <li><a href="about.html" data-nav="about" data-i18n="nav_about">Naša priča</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
+          <button type="button" data-lang="sr">SR</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fi">FI</button>
+        </div>
+      </nav>
+    </div>
+    <div class="stitch-divider" aria-hidden="true"></div>
+  </header>
+  <!-- =================== END HEADER =================== -->
+
+  <main>
+    <section class="hero container">
+      <p class="hero-eyebrow" data-i18n="home_eyebrow">Porodična kuvarska sveska</p>
+      <h1 data-i18n="nav_home">Bubina Livada</h1>
+      <p class="hero-tagline" data-i18n="home_tagline">Recepti moje majke, sačuvani da nikada ne budu zaboravljeni.</p>
+      <p class="hero-intro" data-i18n="home_intro">
+        Bubina Livada je mala digitalna kuvarska sveska.
+      </p>
+    </section>
+
+    <section class="container">
+      <div class="category-grid">
+
+        <a class="category-card" href="main-dishes.html">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 30 h40 a20 16 0 0 1 -40 0 Z"/>
+            <path d="M18 30 c0 -8 6 -14 14 -14"/>
+            <path d="M8 30 h48"/>
+            <path d="M32 6 v6 M24 8 v5 M40 8 v5"/>
+          </svg>
+          <h2 data-i18n="category_main_title">Glavna jela</h2>
+          <p data-i18n="category_main_desc">Jela za svaki dan i za nedeljni ručak.</p>
+          <span class="card-link" data-i18n="category_explore">Pogledaj recepte</span>
+        </a>
+
+        <a class="category-card" href="soup-and-sauces.html">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 28 h44 l-4 20 a6 6 0 0 1 -6 5 H20 a6 6 0 0 1 -6 -5 Z"/>
+            <path d="M46 28 a8 8 0 0 0 4 -14"/>
+            <path d="M20 12 c2 4 -2 5 0 9 M32 10 c2 4 -2 5 0 9"/>
+          </svg>
+          <h2 data-i18n="category_soups_title">Supe i sosovi</h2>
+          <p data-i18n="category_soups_desc">Tople čorbe, supe i sosovi za uz jelo.</p>
+          <span class="card-link" data-i18n="category_explore">Pogledaj recepte</span>
+        </a>
+
+        <a class="category-card" href="desserts.html">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 40 L32 14 L50 40 Z"/>
+            <path d="M14 40 h36 v6 a4 4 0 0 1 -4 4 H18 a4 4 0 0 1 -4 -4 Z"/>
+            <circle cx="32" cy="10" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <h2 data-i18n="category_desserts_title">Deserti i slatkiši</h2>
+          <p data-i18n="category_desserts_desc">Kolači, slatkiši i peciva za slatki kraj obroka.</p>
+          <span class="card-link" data-i18n="category_explore">Pogledaj recepte</span>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER (same on every page) ===================== -->
+  <footer class="site-footer">
+    <div class="stitch-divider stitch-divider--flip" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
+      <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+    </div>
+  </footer>
+  <!-- =================== END FOOTER =================== -->
+
+  <script src="js/translations.js"></script>
+  <script src="js/recipes-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

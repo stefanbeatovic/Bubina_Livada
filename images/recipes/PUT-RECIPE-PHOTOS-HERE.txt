@@ -1,0 +1,18 @@
+Put photos of finished dishes in this folder.
+
+Steps to add a photo to a recipe:
+
+1. Save the photo file here, e.g.: images/recipes/przene-tikvice.jpg
+   (use plain lowercase file names with hyphens, no spaces or accents,
+   so the links never break)
+
+2. Open js/recipes-data.js, find the recipe you want to add the photo
+   to, and set its "image" field like this:
+
+       image: "images/recipes/przene-tikvice.jpg",
+
+3. Save and refresh the page.
+
+Photos around 1200px wide are a good size — big enough to look sharp,
+small enough to load quickly. Until you add a photo, a simple placeholder
+icon is shown automatically, so there's no rush.

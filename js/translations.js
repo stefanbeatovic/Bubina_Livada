@@ -1,0 +1,204 @@
+/* =========================================================================
+   BUBINA LIVADA — UI TRANSLATIONS
+   =========================================================================
+   This file holds every piece of "site text" (menu labels, buttons,
+   headings that aren't part of a recipe) in all three languages.
+
+   This is DIFFERENT from recipe content (ingredients/instructions), which
+   lives in js/recipes-data.js. This file is only for the site's own
+   interface text.
+
+   To edit a label: find the line below and change the text between the
+   quotes " ". Keep the quotes and the comma at the end of the line.
+
+   sr = Serbian (main language)
+   en = English
+   fi = Finnish
+   ========================================================================= */
+
+const UI_STRINGS = {
+
+  sr: {
+    siteName: "Bubina Livada",
+
+    nav_home: "Početna",
+    nav_main: "Glavna jela",
+    nav_soups: "Supe i sosovi",
+    nav_desserts: "Deserti i slatkiši",
+    nav_about: "Naša priča",
+    nav_menu: "Meni",
+
+    home_eyebrow: "Porodična kuvarska sveska",
+    home_tagline: "Recepti moje majke, sačuvani da nikada ne budu zaboravljeni.",
+    // EDIT ME: this is the paragraph under the tagline on the home page.
+    // Feel free to personalize it with your own words about your mother
+    // and this collection of recipes.
+    home_intro: "Bubina Livada je mala digitalna kuvarska sveska — mesto gde čuvam recepte kojima sam odrastala. Svaki od njih nosi priču, miris nedeljnog ručka i ruke koje su ih pravile godinama pre mene.",
+
+    category_main_title: "Glavna jela",
+    category_main_desc: "Jela za svaki dan i za nedeljni ručak.",
+    category_soups_title: "Supe i sosovi",
+    category_soups_desc: "Tople čorbe, supe i sosovi za uz jelo.",
+    category_desserts_title: "Deserti, slatkiši i peciva",
+    category_desserts_desc: "Kolači, slatkiši i peciva za slatki kraj obroka.",
+    category_explore: "Pogledaj recepte",
+
+    page_main_title: "Glavna jela",
+    page_main_intro: "Recepti za svakodnevne i praznične ručkove.",
+    page_soups_title: "Supe i sosovi",
+    page_soups_intro: "Tople čorbe, supe i sosovi iz naše kuhinje.",
+    page_desserts_title: "Deserti, slatkiši i peciva",
+    page_desserts_intro: "Kolači i slatkiši za svaku priliku.",
+
+    recipe_view: "Pogledaj recept",
+    recipe_search_label: "Pretraži recepte",
+    recipe_search_placeholder: "Pretraži po nazivu ili sastojku",
+    recipe_saved_only: "Sačuvani",
+    recipe_count: "Broj recepata: {count}",
+    recipe_no_results: "Nema recepata koji odgovaraju pretrazi.",
+    recipe_save: "Sačuvaj recept",
+    recipe_saved: "Recept je sačuvan",
+    recipe_print: "Štampaj recept",
+    recipe_ingredients: "Sastojci",
+    recipe_instructions: "Priprema",
+    recipe_servings: "Porcije",
+    recipe_back_to: "Nazad na sve recepte",
+    recipe_not_found_title: "Recept nije pronađen",
+    recipe_not_found_text: "Ovaj recept ne postoji ili je uklonjen.",
+    recipe_not_translated: "Ovaj recept još nije preveden, pa je prikazana originalna, srpska verzija.",
+
+    empty_category: "Recepti za ovu kategoriju uskoro stižu.",
+
+    about_title: "Naša priča",
+    // EDIT ME: write the story of your mother and these recipes here.
+    about_p1: "Bubina Livada je nastala iz želje da recepti moje majke ne ostanu samo u sećanju, već i zapisani, sačuvani i dostupni svima koji ih vole.",
+    about_p2: "Svaki recept ovde je testiran, probavan i pravljen mnogo puta u našoj kuhinji. Nadam se da će vam doneti isto toliko radosti koliko su doneli i nama.",
+
+    footer_tribute: "Napravljeno sa ljubavlju, u sećanje na moju majku.",
+    footer_rights: "Bubina Livada — porodični recepti",
+
+    lang_sr: "Srpski",
+    lang_en: "Engleski",
+    lang_fi: "Finski",
+  },
+
+  en: {
+    siteName: "Bubina Livada",
+
+    nav_home: "Home",
+    nav_main: "Main Dishes",
+    nav_soups: "Soups & Sauces",
+    nav_desserts: "Desserts & Pastries",
+    nav_about: "Our Story",
+    nav_menu: "Menu",
+
+    home_eyebrow: "A family recipe book",
+    home_tagline: "My mother's recipes, kept so they are never forgotten.",
+    home_intro: "Bubina Livada is a small digital recipe book — a place where I keep the recipes I grew up with. Each one carries a story, the smell of a Sunday lunch, and the hands that made them for years before me.",
+
+    category_main_title: "Main Dishes",
+    category_main_desc: "Everyday meals and Sunday lunches.",
+    category_soups_title: "Soups & Sauces",
+    category_soups_desc: "Warm soups, broths and sauces to go with a meal.",
+    category_desserts_title: "Desserts & Pastries",
+    category_desserts_desc: "Cakes, sweets and pastries for a sweet ending.",
+    category_explore: "View recipes",
+
+    page_main_title: "Main Dishes",
+    page_main_intro: "Recipes for everyday and holiday lunches.",
+    page_soups_title: "Soups & Sauces",
+    page_soups_intro: "Warm soups and sauces from our kitchen.",
+    page_desserts_title: "Desserts & Pastries",
+    page_desserts_intro: "Cakes and sweets for every occasion.",
+
+    recipe_view: "View recipe",
+    recipe_search_label: "Search recipes",
+    recipe_search_placeholder: "Search by name or ingredient",
+    recipe_saved_only: "Saved",
+    recipe_count: "Recipes: {count}",
+    recipe_no_results: "No recipes match your search.",
+    recipe_save: "Save recipe",
+    recipe_saved: "Recipe saved",
+    recipe_print: "Print recipe",
+    recipe_ingredients: "Ingredients",
+    recipe_instructions: "Instructions",
+    recipe_servings: "Servings",
+    recipe_back_to: "Back to all recipes",
+    recipe_not_found_title: "Recipe not found",
+    recipe_not_found_text: "This recipe doesn't exist or has been removed.",
+    recipe_not_translated: "This recipe hasn't been translated yet, so the original Serbian version is shown below.",
+
+    empty_category: "Recipes for this section are coming soon.",
+
+    about_title: "Our Story",
+    about_p1: "Bubina Livada was born from a wish to keep my mother's recipes not only in memory, but written down, preserved, and shared with everyone who loves them.",
+    about_p2: "Every recipe here has been tested, tasted, and made many times in our kitchen. I hope it brings you as much joy as it has brought us.",
+
+    footer_tribute: "Made with love, in memory of my mother.",
+    footer_rights: "Bubina Livada — family recipes",
+
+    lang_sr: "Serbian",
+    lang_en: "English",
+    lang_fi: "Finnish",
+  },
+
+  fi: {
+    siteName: "Bubina Livada",
+
+    nav_home: "Etusivu",
+    nav_main: "Pääruoat",
+    nav_soups: "Keitot ja kastikkeet",
+    nav_desserts: "Jälkiruoat ja leivonnaiset",
+    nav_about: "Meidän tarinamme",
+    nav_menu: "Valikko",
+
+    home_eyebrow: "Perheen reseptikirja",
+    home_tagline: "Äitini reseptit, tallennettuna niin ettei niitä koskaan unohdeta.",
+    home_intro: "Bubina Livada on pieni digitaalinen reseptikirja — paikka, jossa säilytän reseptejä, joiden parissa kasvoin. Jokaisella niistä on oma tarinansa, sunnuntailounaan tuoksu ja kädet, jotka valmistivat niitä vuosia ennen minua.",
+
+    category_main_title: "Pääruoat",
+    category_main_desc: "Arkiruokia ja sunnuntailounaita.",
+    category_soups_title: "Keitot ja kastikkeet",
+    category_soups_desc: "Lämpimiä keittoja, liemiä ja kastikkeita aterian seuraksi.",
+    category_desserts_title: "Jälkiruoat ja leivonnaiset",
+    category_desserts_desc: "Kakkuja, makeisia ja leivonnaisia makeaksi lopuksi.",
+    category_explore: "Katso reseptit",
+
+    page_main_title: "Pääruoat",
+    page_main_intro: "Reseptejä arkeen ja juhlapyhien lounaille.",
+    page_soups_title: "Keitot ja kastikkeet",
+    page_soups_intro: "Lämpimiä keittoja ja kastikkeita meidän keittiöstämme.",
+    page_desserts_title: "Jälkiruoat ja leivonnaiset",
+    page_desserts_intro: "Kakkuja ja makeisia joka tilaisuuteen.",
+
+    recipe_view: "Katso resepti",
+    recipe_search_label: "Hae reseptejä",
+    recipe_search_placeholder: "Hae nimellä tai aineksella",
+    recipe_saved_only: "Tallennetut",
+    recipe_count: "Reseptejä: {count}",
+    recipe_no_results: "Hakua vastaavia reseptejä ei löytynyt.",
+    recipe_save: "Tallenna resepti",
+    recipe_saved: "Resepti tallennettu",
+    recipe_print: "Tulosta resepti",
+    recipe_ingredients: "Ainekset",
+    recipe_instructions: "Valmistus",
+    recipe_servings: "Annokset",
+    recipe_back_to: "Takaisin kaikkiin resepteihin",
+    recipe_not_found_title: "Reseptiä ei löytynyt",
+    recipe_not_found_text: "Tätä reseptiä ei ole olemassa tai se on poistettu.",
+    recipe_not_translated: "Tätä reseptiä ei ole vielä käännetty, joten alla näkyy alkuperäinen, serbiankielinen versio.",
+
+    empty_category: "Tämän osion reseptit ovat tulossa pian.",
+
+    about_title: "Meidän tarinamme",
+    about_p1: "Bubina Livada syntyi halusta säilyttää äitini reseptit paitsi muistoissa, myös kirjoitettuna, tallennettuna ja jaettuna kaikille, jotka niistä pitävät.",
+    about_p2: "Jokainen resepti tässä on testattu, maistettu ja valmistettu monta kertaa meidän keittiössämme. Toivon, että se tuo sinulle yhtä paljon iloa kuin se on tuonut meille.",
+
+    footer_tribute: "Tehty rakkaudella, äitini muistoksi.",
+    footer_rights: "Bubina Livada — perheen reseptit",
+
+    lang_sr: "Serbia",
+    lang_en: "Englanti",
+    lang_fi: "Suomi",
+  },
+};

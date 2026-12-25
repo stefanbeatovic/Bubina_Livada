@@ -1,0 +1,27 @@
+Once your logo is ready:
+
+1. Save the image file directly inside the "images" folder (one level up
+   from this "logo" folder) — for example: images/logo.png
+
+2. In each HTML file (index.html, main-dishes.html, soup-and-sauces.html,
+   desserts.html, recipe.html, about.html), find this line near the top
+   of the <header>:
+
+       <span class="logo-text" data-i18n="siteName">Bubina Livada</span>
+
+   and replace it with:
+
+       <img src="images/logo.png" alt="Bubina Livada" class="logo-img">
+
+3. Save and refresh the page. The logo will appear in the header on every
+   page, sized automatically to fit.
+
+For the favicon (the small icon shown in the browser tab), replace the
+file at images/favicon.svg with your own icon — either a new .svg file
+with the same name, or a .png/.ico file (in which case also update the
+<link rel="icon" ...> line in the <head> of each HTML file to point to
+the new filename).
+
+This "logo" folder itself is just a suggestion for keeping source files
+organized (e.g. an original .ai/.psd/.svg) — the site itself only looks
+for images/logo.png as described above.

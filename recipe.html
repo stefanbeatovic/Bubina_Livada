@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubina Livada</title>
+  <meta name="description" content="Recept — Bubina Livada.">
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="recipe">
+
+  <!-- ===================== HEADER (same on every page) ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Bubina Livada">
+        <span class="logo-text" data-i18n="siteName">Bubina Livada</span>
+      </a>
+      <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html" data-nav="home" data-i18n="nav_home">Početna</a></li>
+          <li><a href="main-dishes.html" data-nav="main-dishes" data-i18n="nav_main">Glavna jela</a></li>
+          <li><a href="soup-and-sauces.html" data-nav="soups-sauces" data-i18n="nav_soups">Supe i sosovi</a></li>
+          <li><a href="desserts.html" data-nav="desserts" data-i18n="nav_desserts">Deserti i slatkiši</a></li>
+          <li><a href="about.html" data-nav="about" data-i18n="nav_about">Naša priča</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
+          <button type="button" data-lang="sr">SR</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fi">FI</button>
+        </div>
+      </nav>
+    </div>
+    <div class="stitch-divider" aria-hidden="true"></div>
+  </header>
+  <!-- =================== END HEADER =================== -->
+
+  <main class="recipe-detail">
+    <!-- Everything below is filled in automatically based on the ?id= in
+         the page address, using the matching recipe from js/recipes-data.js -->
+    <div id="recipeContent"></div>
+  </main>
+
+  <!-- ===================== FOOTER (same on every page) ===================== -->
+  <footer class="site-footer">
+    <div class="stitch-divider stitch-divider--flip" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
+      <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+    </div>
+  </footer>
+  <!-- =================== END FOOTER =================== -->
+
+  <script src="js/translations.js"></script>
+  <script src="js/recipes-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

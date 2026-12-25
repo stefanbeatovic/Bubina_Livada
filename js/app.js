@@ -1,0 +1,357 @@
+/* =========================================================================
+   BUBINA LIVADA — APP LOGIC
+   =========================================================================
+   This file makes the site work: switching languages, opening the mobile
+   menu, and building the recipe lists/pages from js/recipes-data.js.
+
+   You shouldn't need to edit this file to add recipes or change text —
+   see js/recipes-data.js (recipes) and js/translations.js (site text)
+   for that instead.
+   ========================================================================= */
+
+const LANG_STORAGE_KEY = "bl_lang";
+const SAVED_RECIPES_KEY = "bl_saved_recipes";
+const DEFAULT_LANG = "sr"; // the site's main language
+
+function getCurrentLang() {
+  return localStorage.getItem(LANG_STORAGE_KEY) || DEFAULT_LANG;
+}
+
+function setCurrentLang(lang) {
+  localStorage.setItem(LANG_STORAGE_KEY, lang);
+}
+
+function t(key) {
+  const lang = getCurrentLang();
+  const dict = UI_STRINGS[lang] || UI_STRINGS[DEFAULT_LANG];
+  return dict[key] !== undefined ? dict[key] : UI_STRINGS[DEFAULT_LANG][key];
+}
+
+function getSavedRecipeIds() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED_RECIPES_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleSavedRecipe(id) {
+  const saved = new Set(getSavedRecipeIds());
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify([...saved]));
+  return saved.has(id);
+}
+
+/* -------------------------------------------------------------------------
+   Apply translated text to every element marked with data-i18n="key"
+   ------------------------------------------------------------------------- */
+function applyTranslations() {
+  document.documentElement.lang = getCurrentLang();
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+  });
+  document.title = getPageTitle();
+}
+
+function getPageTitle() {
+  const page = document.body.dataset.page;
+  const site = t("siteName");
+  const map = {
+    home: site,
+    "main-dishes": `${t("page_main_title")} — ${site}`,
+    "soups-sauces": `${t("page_soups_title")} — ${site}`,
+    desserts: `${t("page_desserts_title")} — ${site}`,
+    about: `${t("about_title")} — ${site}`,
+    recipe: site,
+  };
+  return map[page] || site;
+}
+
+/* -------------------------------------------------------------------------
+   Header: mobile menu toggle + active nav link + language switch
+   ------------------------------------------------------------------------- */
+function setupNav() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const currentPage = document.body.dataset.page;
+  document.querySelectorAll(".site-nav a[data-nav]").forEach((link) => {
+    if (link.getAttribute("data-nav") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+}
+
+function setupLangSwitch() {
+  const buttons = document.querySelectorAll(".lang-switch button[data-lang]");
+  const current = getCurrentLang();
+  buttons.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
+    btn.addEventListener("click", () => {
+      setCurrentLang(btn.getAttribute("data-lang"));
+      // Re-render everything for the new language without a full reload.
+      applyTranslations();
+      buttons.forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderPageContent();
+    });
+  });
+}
+
+/* -------------------------------------------------------------------------
+   Recipe helpers
+   ------------------------------------------------------------------------- */
+
+// Returns the recipe's text content in the requested language, falling
+// back to Serbian (the main language) if that translation hasn't been
+// filled in yet. Also reports whether a fallback happened, so the page
+// can show a small notice.
+function getRecipeContent(recipe, lang) {
+  const preferred = recipe[lang];
+  const fallback = recipe.sr;
+  const hasTranslation = preferred && preferred.title && preferred.title.trim() !== "";
+
+  if (hasTranslation) {
+    return { ...preferred, translated: true };
+  }
+  return { ...fallback, translated: false };
+}
+
+// A simple, neutral placeholder icon (a plate + fork/knife line drawing)
+// shown whenever a recipe doesn't have a photo yet.
+const PLACEHOLDER_ICON = `
+  <svg class="placeholder-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="16"/>
+    <circle cx="32" cy="32" r="6"/>
+    <path d="M14 14 L20 20 M50 14 L44 20 M14 50 L20 44 M50 50 L44 44"/>
+  </svg>
+`;
+
+function recipeMediaHTML(recipe, lang) {
+  const content = getRecipeContent(recipe, lang);
+  if (recipe.image && recipe.image.trim() !== "") {
+    return `<img src="${recipe.image}" alt="${escapeHTML(content.title)}">`;
+  }
+  return PLACEHOLDER_ICON;
+}
+
+function escapeHTML(str) {
+  const div = document.createElement("div");
+  div.textContent = str || "";
+  return div.innerHTML;
+}
+
+/* -------------------------------------------------------------------------
+   Category listing pages (main-dishes / soups-sauces / desserts)
+   ------------------------------------------------------------------------- */
+function renderRecipeGrid(category) {
+  const grid = document.getElementById("recipeGrid");
+  if (!grid) return;
+
+  const lang = getCurrentLang();
+  const search = (document.getElementById("recipeSearch")?.value || "").trim().toLocaleLowerCase();
+  const savedOnly = document.getElementById("savedFilter")?.getAttribute("aria-pressed") === "true";
+  const savedIds = new Set(getSavedRecipeIds());
+  const items = RECIPES.filter((recipe) => {
+    if (recipe.category !== category || (savedOnly && !savedIds.has(recipe.id))) return false;
+    if (!search) return true;
+    const content = getRecipeContent(recipe, lang);
+    return [content.title, content.description, ...content.ingredients]
+      .join(" ")
+      .toLocaleLowerCase()
+      .includes(search);
+  });
+  const count = document.getElementById("recipeCount");
+  if (count) count.textContent = t("recipe_count").replace("{count}", items.length);
+
+  if (items.length === 0) {
+    const hasCategoryRecipes = RECIPES.some((recipe) => recipe.category === category);
+    grid.innerHTML = `<div class="empty-state">${hasCategoryRecipes ? t("recipe_no_results") : t("empty_category")}</div>`;
+    grid.classList.remove("recipe-grid");
+    return;
+  }
+  grid.classList.add("recipe-grid");
+
+  grid.innerHTML = items
+    .map((recipe) => {
+      const content = getRecipeContent(recipe, lang);
+      const isSaved = savedIds.has(recipe.id);
+      return `
+        <article class="recipe-card">
+          <a class="recipe-card-link" href="recipe.html?id=${encodeURIComponent(recipe.id)}">
+            <div class="recipe-card-media">${recipeMediaHTML(recipe, lang)}</div>
+            <div class="recipe-card-body">
+              <h3>${escapeHTML(content.title)}</h3>
+              <p>${escapeHTML(content.description)}</p>
+              <span class="recipe-card-action">${t("recipe_view")}</span>
+            </div>
+          </a>
+          <button class="recipe-save${isSaved ? " is-saved" : ""}" type="button" data-recipe-id="${escapeHTML(recipe.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? t("recipe_saved") : t("recipe_save")}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+          </button>
+        </article>
+      `;
+    })
+    .join("");
+  grid.querySelectorAll(".recipe-save").forEach((button) => {
+    button.addEventListener("click", () => {
+      toggleSavedRecipe(button.dataset.recipeId);
+      renderRecipeGrid(category);
+    });
+  });
+}
+
+function setupRecipeGridControls() {
+  const search = document.getElementById("recipeSearch");
+  const savedFilter = document.getElementById("savedFilter");
+  const category = document.body.dataset.page;
+  if (search) search.addEventListener("input", () => renderRecipeGrid(category));
+  if (savedFilter) {
+    savedFilter.addEventListener("click", () => {
+      const isActive = savedFilter.getAttribute("aria-pressed") === "true";
+      savedFilter.setAttribute("aria-pressed", String(!isActive));
+      renderRecipeGrid(category);
+    });
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Recipe detail page
+   ------------------------------------------------------------------------- */
+function renderRecipeDetail() {
+  const container = document.getElementById("recipeContent");
+  if (!container) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const recipe = RECIPES.find((r) => r.id === id);
+  const lang = getCurrentLang();
+
+  if (!recipe) {
+    container.innerHTML = `
+      <div class="page-header">
+        <h1>${t("recipe_not_found_title")}</h1>
+        <p>${t("recipe_not_found_text")}</p>
+      </div>
+      <div class="container">
+        <a class="back-link" href="index.html">${t("recipe_back_to")}</a>
+      </div>
+    `;
+    return;
+  }
+
+  const content = getRecipeContent(recipe, lang);
+  const categoryBackHref = {
+    "main-dishes": "main-dishes.html",
+    "soups-sauces": "soup-and-sauces.html",
+    desserts: "desserts.html",
+  }[recipe.category] || "index.html";
+
+  const notice = !content.translated
+    ? `<div class="translation-notice">${t("recipe_not_translated")}</div>`
+    : "";
+
+  const servingsHTML = recipe.servings
+    ? `<span>${t("recipe_servings")}: ${escapeHTML(recipe.servings)}</span>`
+    : "";
+
+  container.innerHTML = `
+    <div class="recipe-title-block container">
+      <div class="eyebrow">${t(categoryEyebrowKey(recipe.category))}</div>
+      <h1>${escapeHTML(content.title)}</h1>
+      <p class="recipe-description">${escapeHTML(content.description)}</p>
+      ${servingsHTML ? `<div class="recipe-meta">${servingsHTML}</div>` : ""}
+      ${notice}
+      <div class="recipe-actions">
+        <button class="recipe-action recipe-detail-save${getSavedRecipeIds().includes(recipe.id) ? " is-saved" : ""}" type="button" aria-pressed="${getSavedRecipeIds().includes(recipe.id)}" aria-label="${getSavedRecipeIds().includes(recipe.id) ? t("recipe_saved") : t("recipe_save")}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+          <span>${getSavedRecipeIds().includes(recipe.id) ? t("recipe_saved") : t("recipe_save")}</span>
+        </button>
+        <button class="recipe-action" id="printRecipe" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M17 11h.01"/></svg>
+          <span>${t("recipe_print")}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="recipe-hero-media">${recipeMediaHTML(recipe, lang)}</div>
+
+      <div class="recipe-body">
+        <div class="ingredients-box">
+          <div class="stitch-divider"></div>
+          <h2>${t("recipe_ingredients")}</h2>
+          <ul>
+            ${content.ingredients.map((i) => `<li><label class="ingredient-check"><input type="checkbox"><span>${escapeHTML(i)}</span></label></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="instructions">
+          <h2>${t("recipe_instructions")}</h2>
+          <ol>
+            ${content.instructions.map((step) => `<li><p>${escapeHTML(step)}</p></li>`).join("")}
+          </ol>
+        </div>
+      </div>
+
+      <a class="back-link" href="${categoryBackHref}">${t("recipe_back_to")}</a>
+    </div>
+  `;
+
+  const saveButton = container.querySelector(".recipe-detail-save");
+  saveButton.addEventListener("click", () => {
+    const isSaved = toggleSavedRecipe(recipe.id);
+    saveButton.classList.toggle("is-saved", isSaved);
+    saveButton.setAttribute("aria-pressed", String(isSaved));
+    saveButton.setAttribute("aria-label", isSaved ? t("recipe_saved") : t("recipe_save"));
+    saveButton.querySelector("span").textContent = isSaved ? t("recipe_saved") : t("recipe_save");
+  });
+  container.querySelector("#printRecipe").addEventListener("click", () => window.print());
+}
+
+function categoryEyebrowKey(category) {
+  return {
+    "main-dishes": "category_main_title",
+    "soups-sauces": "category_soups_title",
+    desserts: "category_desserts_title",
+  }[category] || "nav_home";
+}
+
+/* -------------------------------------------------------------------------
+   Page dispatch — runs the right render function for the current page
+   ------------------------------------------------------------------------- */
+function renderPageContent() {
+  const page = document.body.dataset.page;
+  if (page === "main-dishes") renderRecipeGrid("main-dishes");
+  if (page === "soups-sauces") renderRecipeGrid("soups-sauces");
+  if (page === "desserts") renderRecipeGrid("desserts");
+  if (page === "recipe") renderRecipeDetail();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTranslations();
+  setupNav();
+  setupLangSwitch();
+  setupRecipeGridControls();
+  renderPageContent();
+});
+ 
