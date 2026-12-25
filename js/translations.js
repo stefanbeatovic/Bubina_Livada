@@ -33,7 +33,7 @@ const UI_STRINGS = {
     // EDIT ME: this is the paragraph under the tagline on the home page.
     // Feel free to personalize it with your own words about your mother
     // and this collection of recipes.
-    home_intro: "Bubina Livada je mala digitalna kuvarska sveska — mesto gde čuvam recepte kojima sam odrastala. Svaki od njih nosi priču, miris nedeljnog ručka i ruke koje su ih pravile godinama pre mene.",
+    home_intro: "Bubina Livada je mala digitalna kuvarska sveska — mesto gde čuvam recepte kojima sam odrastao. Svaki od njih nosi priču, miris nedeljnog ručka i ruke koje su ih pravile godinama pre mene.",
 
     category_main_title: "Glavna jela",
     category_main_desc: "Jela za svaki dan i za nedeljni ručak.",
