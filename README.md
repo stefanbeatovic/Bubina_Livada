@@ -98,14 +98,9 @@ Worth personalizing early on:
 
 ## 4. Adding your logo and favicon
 
-There's a text file at `images/logo/PUT-YOUR-LOGO-HERE.txt` with exact
-steps. In short: save your logo as `images/logo.png`, then in each HTML
-file swap the `<span class="logo-text">...</span>` line in the header for
-an `<img src="images/logo.png" ...>` tag.
-
-For the favicon (the small icon in the browser tab), replace
-`images/favicon.svg` with your own — a placeholder embroidery-diamond
-icon is there for now.
+The bee emblem in `images/favicon.svg` is used both beside the site name
+in every page header and as the browser-tab favicon. To change the mark,
+replace that SVG while keeping its filename, then refresh the site.
 
 ---
 
@@ -130,10 +125,10 @@ bubina-livada/
 │   ├── translations.js     Site text in Serbian / English / Finnish
 │   └── app.js               Site logic (you shouldn't need to touch this)
 └── images/
-    ├── favicon.svg          Browser tab icon (placeholder)
+   ├── favicon.svg          Bee emblem for the header and browser tab
    ├── home-table.jpg       Homepage food photograph
-    ├── logo/                 Put your source logo file here
-    └── recipes/              Put recipe photos here
+   ├── logo/                 Original artwork and logo notes
+   └── recipes/              Put recipe photos here
 ```
 
 ---
