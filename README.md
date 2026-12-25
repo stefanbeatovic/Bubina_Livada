@@ -3,19 +3,27 @@
 A digital recipe book — a tribute, built to keep a family's recipes safe
 and easy to find, in Serbian, English and Finnish.
 
-This is a plain website: HTML, CSS and JavaScript, no build tools, no
-installation required. You can open it straight in a browser or edit it
-in VS Code.
+This is a plain website built with HTML, CSS, and JavaScript. It has no
+build step or package installation.
 
 ---
 
 ## 1. How to open and preview the site
 
-**Easiest option:** just double-click `index.html`. It will open in your
-browser and everything will work, including the language switcher and
-recipe pages.
+**Recommended: run a local server with Python.** Open a terminal in the
+project folder (for example, in VS Code choose **Terminal → New Terminal**)
+and start the server:
 
-**Nicer option (auto-refresh while editing):**
+```sh
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000/> in your browser. Keep the Terminal window
+open while previewing. Press `Ctrl+C` in that window to stop the server.
+If port 8000 is already in use, replace it with 8001 in both the command
+and the browser address.
+
+**Live Server in VS Code (auto-refresh while editing):**
 1. In VS Code, install the extension called **Live Server** (by Ritwick
    Dey) from the Extensions panel.
 2. Right-click `index.html` in the file list and choose **"Open with
@@ -23,18 +31,25 @@ recipe pages.
 3. The site opens in your browser and refreshes automatically every time
    you save a change.
 
+### App features
+- Switch between Serbian, English, and Finnish from the header.
+- Search category recipes by name, description, or ingredient.
+- Save recipes in this browser and filter a category to show saved recipes.
+- Check off ingredients while cooking, or print a recipe from its detail page.
+
 ---
 
 ## 2. The only file you need for adding recipes
 
-Open **`js/recipes-data.js`**. Every recipe is one block of text inside
+Open **`js/recipes-data.js`**. Every recipe is one block of data inside
 that file. At the top of the file there's a copy-paste template and
 step-by-step instructions written directly inside the comments. In short:
 
 1. Copy the template block.
 2. Paste it above the line `// ADD NEW RECIPES ABOVE THIS LINE`.
-3. Fill in the title, description, ingredients and instructions.
-4. Set `category` to `"main-dishes"`, `"soups-sauces"` or `"desserts"`.
+3. Fill in the Serbian (`sr`), English (`en`), and Finnish (`fi`) title,
+   description, ingredients, and instructions.
+4. Set `category` to `"main-dishes"`, `"soups-sauces"`, or `"desserts"`.
 5. Save the file and refresh the browser.
 
 The recipe will automatically appear on the right category page, and get
@@ -50,11 +65,18 @@ so there's no rush — you can fill in photos over time.
 
 ### Translating a recipe into English or Finnish
 Every recipe block has an `en` and `fi` section, matching the `sr`
-(Serbian) one. Fill in the title, description, ingredients and
-instructions there whenever you get to translating it. Until you do,
-visitors browsing in English or Finnish will automatically see the
-Serbian version instead, with a small note explaining that — so nothing
-ever looks broken or empty.
+(Serbian) section. All recipes currently in the app have English and
+Finnish translations. For future recipes, fill in all three language
+sections; if an English or Finnish translation is missing, the app falls
+back to the Serbian text and displays a notice.
+
+### Current recipe collection
+The app currently contains 15 recipes: 10 main dishes, 1 sauce, and 4
+desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
+project root for reference. Recipes that appear only in its contents list
+or lack complete preparation instructions have not been added yet. The
+existing zucchini fritters and Proja entries are already represented in
+the app and were not duplicated.
 
 ---
 
@@ -89,6 +111,9 @@ icon is there for now.
 
 ```
 bubina-livada/
+├── Recepti - Stefan.pdf   Source recipe document
+├── bubina-livada.zip      Earlier project archive; the files in this folder are current
+├── .gitignore             Excludes local OS/editor files
 ├── index.html              Home page
 ├── main-dishes.html        "Glavna jela" category page
 ├── soup-and-sauces.html    "Supe i sosovi" category page
@@ -123,8 +148,8 @@ const DEFAULT_LANG = "sr"; // change to "en" or "fi" if you ever want to
 
 ## 7. Putting the site online (optional, for later)
 
-Right now this runs entirely on your own computer. When you're ready to
-share it on the internet, two free, beginner-friendly options are:
+The site currently runs locally. When you're ready to publish it online,
+two free, beginner-friendly options are:
 
 - **GitHub Pages** — free hosting straight from a GitHub repository.
 - **Netlify** (drag-and-drop deploy) — you literally drag the
