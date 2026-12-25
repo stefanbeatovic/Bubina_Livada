@@ -6,6 +6,8 @@ and easy to find, in Serbian, English and Finnish.
 This is a plain website built with HTML, CSS, and JavaScript. It has no
 build step or package installation.
 
+**Live site:** [Bubina Livada](https://bubina-livada.onrender.com/)
+
 ---
 
 ## 1. How to open and preview the site
@@ -147,20 +149,16 @@ const DEFAULT_LANG = "sr"; // change to "en" or "fi" if you ever want to
 
 ---
 
-## 7. Deploying on Render
+## 7. Live site and Render deployment
 
-This is a static HTML, CSS, and JavaScript site, so it does not need a
-Node server or a React/TypeScript build. The root **`render.yaml`** is a
-Render Blueprint that publishes the project folder as a static site.
+The site is live at <https://bubina-livada.onrender.com/>. It is hosted
+as a Render static site from the GitHub `main` branch, so later commits
+to that branch deploy automatically.
 
-1. Push the project to the `main` branch on GitHub.
-2. Sign in to [Render](https://dashboard.render.com/) and choose **New +**
-   → **Blueprint**.
-3. Connect the `stefanbeatovic/Bubina_Livada` GitHub repository and select
-   the branch containing `render.yaml` (`main`).
-4. Review the `bubina-livada` static-site service and create it.
-5. When the first deploy finishes, open the `onrender.com` URL shown in
-   the Render dashboard. Later commits to `main` deploy automatically.
+The site uses plain HTML, CSS, and JavaScript; it does not need a Node
+server or a React/TypeScript build. The root **`render.yaml`** contains
+the equivalent Render Blueprint configuration for recreating the static
+site from the `stefanbeatovic/Bubina_Livada` repository.
 
 The site serves its existing `.html` pages directly; no rewrite rules or
 server-side runtime are required. For current Render settings, see the
