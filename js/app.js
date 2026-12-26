@@ -160,6 +160,7 @@ function escapeHTML(str) {
   return div.innerHTML;
 }
 
+// Scale numeric values in localized ingredient text; leave ratios and unmeasured amounts intact.
 const INGREDIENT_AMOUNT = String.raw`(?:\d+\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[¼½¾])`;
 const INGREDIENT_AMOUNT_PATTERN = new RegExp(
   `(^|[\\s(])(${INGREDIENT_AMOUNT})(?:\\s*([–-])\\s*(${INGREDIENT_AMOUNT}))?`,
@@ -346,17 +347,17 @@ function renderRecipeDetail() {
       <div class="recipe-body">
         <div class="ingredients-box">
           <div class="stitch-divider"></div>
-          <div class="ingredient-heading">
-            <h2>${t("recipe_ingredients")}</h2>
-            <div class="recipe-scale-control">
-              <span id="recipeScaleLabel">${t("recipe_scale_label")}</span>
+          <h2>${t("recipe_ingredients")}</h2>
+          <div class="recipe-scale-control">
+            <label id="recipeScaleLabel" for="recipeScale">${t("recipe_scale_label")}</label>
+            <div class="recipe-scale-stepper">
               <button type="button" class="recipe-scale-step" data-scale-step="-0.5" aria-label="${t("recipe_scale_down")}">−</button>
               <input id="recipeScale" type="number" min="0.25" max="10" step="0.25" value="1" aria-labelledby="recipeScaleLabel">
               <span class="recipe-scale-unit" aria-hidden="true">×</span>
               <button type="button" class="recipe-scale-step" data-scale-step="0.5" aria-label="${t("recipe_scale_up")}">+</button>
             </div>
+            <p class="recipe-scale-hint">${t("recipe_scale_hint")}</p>
           </div>
-          <p class="recipe-scale-hint">${t("recipe_scale_hint")}</p>
           <ul>
             ${content.ingredients.map((i) => `<li><label class="ingredient-check"><input type="checkbox"><span>${escapeHTML(i)}</span></label></li>`).join("")}
           </ul>
@@ -376,6 +377,7 @@ function renderRecipeDetail() {
 
   const scaleInput = container.querySelector("#recipeScale");
   const ingredientLabels = container.querySelectorAll(".ingredient-check span");
+  // Update ingredient labels only; cooking instructions and ratios stay unchanged.
   const updateIngredientScale = () => {
     const multiplier = Number(scaleInput.value);
     if (!Number.isFinite(multiplier) || multiplier < 0.25 || multiplier > 10) return;

@@ -37,7 +37,8 @@ and the browser address.
 - Switch between Serbian, English, and Finnish from the header.
 - Search category recipes by name, description, or ingredient.
 - Save recipes in this browser and filter a category to show saved recipes.
-- Scale recipe quantities by a multiplier, check off ingredients, or print a recipe.
+- Scale recipe quantities from 0.25× to 10×; numeric amounts scale while ratios and “to taste” items stay unchanged.
+- Check off ingredients while cooking, or print a recipe from its detail page.
 
 ---
 

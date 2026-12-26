@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- The same compact bee mark is used in each page header and browser tab. -->
   <circle cx="32" cy="32" r="30" fill="#F5F2E9"/>
   <circle cx="32" cy="32" r="29" stroke="#3D604B" stroke-width="2"/>
   <ellipse cx="27" cy="21" rx="6" ry="10" transform="rotate(-30 27 21)" fill="#FAF8F1" stroke="#24342C" stroke-width="2"/>

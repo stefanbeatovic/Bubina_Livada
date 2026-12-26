@@ -1,3 +1,6 @@
+# Finder metadata is local machine noise.
 .DS_Store
+# Keep machine-specific editor settings out of the shared repository.
 .vscode/
+# Generated modernization hook files are local tooling artifacts.
 .github/modernize/.runtime/

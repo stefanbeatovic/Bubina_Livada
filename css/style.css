@@ -969,21 +969,26 @@ main { flex: 1; }
   .ingredient-check input { display: none; }
 }
 
-.ingredient-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.ingredient-heading h2 { margin-bottom: 10px; }
+/* Keep the portion control on its own row so it cannot collide with the recipe steps. */
 .recipe-scale-control {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(36, 52, 44, 0.12);
+  border-radius: 6px;
+  background: var(--color-bg);
   color: var(--color-ink-soft);
   font-size: 0.78rem;
   font-weight: 600;
+}
+.recipe-scale-control label { line-height: 1.35; }
+.recipe-scale-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .recipe-scale-step {
   width: 32px;
@@ -1011,14 +1016,10 @@ main { flex: 1; }
 }
 .recipe-scale-unit { margin-left: -3px; }
 .recipe-scale-hint {
-  margin: -4px 0 12px;
+  margin: 0;
   color: var(--color-ink-soft);
   font-size: 0.78rem;
   line-height: 1.45;
-}
-@media (max-width: 600px) {
-  .ingredient-heading { align-items: flex-start; flex-direction: column; }
-  .recipe-scale-control { align-self: flex-start; }
 }
 
 /* =========================================================================

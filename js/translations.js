@@ -59,6 +59,7 @@ const UI_STRINGS = {
     recipe_save: "Sačuvaj recept",
     recipe_saved: "Recept je sačuvan",
     recipe_print: "Štampaj recept",
+    // Recipe detail labels, including the multiplier shown with ingredients.
     recipe_ingredients: "Sastojci",
     recipe_scale_label: "Skaliranje porcija",
     recipe_scale_down: "Smanji količinu",
@@ -124,6 +125,7 @@ const UI_STRINGS = {
     recipe_save: "Save recipe",
     recipe_saved: "Recipe saved",
     recipe_print: "Print recipe",
+    // Recipe detail labels, including the multiplier shown with ingredients.
     recipe_ingredients: "Ingredients",
     recipe_scale_label: "Portion scale",
     recipe_scale_down: "Decrease recipe scale",
@@ -188,6 +190,7 @@ const UI_STRINGS = {
     recipe_save: "Tallenna resepti",
     recipe_saved: "Resepti tallennettu",
     recipe_print: "Tulosta resepti",
+    // Recipe detail labels, including the multiplier shown with ingredients.
     recipe_ingredients: "Ainekset",
     recipe_scale_label: "Annoskerroin",
     recipe_scale_down: "Pienennä reseptin määrää",

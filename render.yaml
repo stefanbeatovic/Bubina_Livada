@@ -1,3 +1,4 @@
+ # Publish the plain HTML/CSS/JavaScript site directly; no server build is needed.
 services:
   - type: web
     name: bubina-livada

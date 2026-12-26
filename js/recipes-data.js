@@ -39,6 +39,11 @@
        own line, wrapped in quotes, with a comma at the end. Add or
        remove as many lines as you need.
 
+       Ingredient text is translated as display text; the portion scaler
+       adjusts numeric amounts while leaving ratios and "to taste" items alone.
+       For exact serving conversion in the future, store amount, unit and
+      ingredient name as separate fields, e.g. { amount: 2, unit: "", ingredient: "eggs" }.
+
      - The "en" and "fi" sections let you add English and Finnish
        translations later. Until you fill them in, visitors browsing the
        site in English or Finnish will automatically see the Serbian
