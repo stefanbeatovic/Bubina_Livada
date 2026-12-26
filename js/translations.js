@@ -23,7 +23,7 @@ const UI_STRINGS = {
 
     nav_home: "Početna",
     nav_main: "Glavna jela",
-    nav_soups: "Supe i sosovi",
+    nav_soups: "Supe i jela na kašiku",
     nav_desserts: "Deserti i slatkiši",
     nav_about: "Naša priča",
     nav_menu: "Meni",
@@ -37,16 +37,16 @@ const UI_STRINGS = {
 
     category_main_title: "Glavna jela",
     category_main_desc: "Jela za svaki dan i za nedeljni ručak.",
-    category_soups_title: "Supe i sosovi",
-    category_soups_desc: "Tople čorbe, supe i sosovi za uz jelo.",
+    category_soups_title: "Supe, čorbe, sosovi i jela na kašiku",
+    category_soups_desc: "Domaće supe, čorbe, sosovi i kuvana jela za svaki dan.",
     category_desserts_title: "Deserti, slatkiši i peciva",
     category_desserts_desc: "Kolači, slatkiši i peciva za slatki kraj obroka.",
     category_explore: "Pogledaj recepte",
 
     page_main_title: "Glavna jela",
     page_main_intro: "Recepti za svakodnevne i praznične ručkove.",
-    page_soups_title: "Supe i sosovi",
-    page_soups_intro: "Tople čorbe, supe i sosovi iz naše kuhinje.",
+    page_soups_title: "Supe, čorbe, sosovi i jela na kašiku",
+    page_soups_intro: "Domaće supe, čorbe, sosovi i kuvana jela iz naše kuhinje.",
     page_desserts_title: "Deserti, slatkiši i peciva",
     page_desserts_intro: "Kolači i slatkiši za svaku priliku.",
 
@@ -92,7 +92,7 @@ const UI_STRINGS = {
 
     nav_home: "Home",
     nav_main: "Main Dishes",
-    nav_soups: "Soups & Sauces",
+    nav_soups: "Soups & Stews",
     nav_desserts: "Desserts & Pastries",
     nav_about: "Our Story",
     nav_menu: "Menu",
@@ -103,16 +103,16 @@ const UI_STRINGS = {
 
     category_main_title: "Main Dishes",
     category_main_desc: "Everyday meals and Sunday lunches.",
-    category_soups_title: "Soups & Sauces",
-    category_soups_desc: "Warm soups, broths and sauces to go with a meal.",
+    category_soups_title: "Soups, Stews & Sauces",
+    category_soups_desc: "Comforting soups, stews, sauces, and other slow-cooked dishes.",
     category_desserts_title: "Desserts & Pastries",
     category_desserts_desc: "Cakes, sweets and pastries for a sweet ending.",
     category_explore: "View recipes",
 
     page_main_title: "Main Dishes",
     page_main_intro: "Recipes for everyday and holiday lunches.",
-    page_soups_title: "Soups & Sauces",
-    page_soups_intro: "Warm soups and sauces from our kitchen.",
+    page_soups_title: "Soups, Stews & Sauces",
+    page_soups_intro: "Comforting soups, stews, sauces, and slow-cooked family dishes.",
     page_desserts_title: "Desserts & Pastries",
     page_desserts_intro: "Cakes and sweets for every occasion.",
 
@@ -157,7 +157,7 @@ const UI_STRINGS = {
 
     nav_home: "Etusivu",
     nav_main: "Pääruoat",
-    nav_soups: "Keitot ja kastikkeet",
+    nav_soups: "Keitot ja padat",
     nav_desserts: "Jälkiruoat ja leivonnaiset",
     nav_about: "Meidän tarinamme",
     nav_menu: "Valikko",
@@ -168,16 +168,16 @@ const UI_STRINGS = {
 
     category_main_title: "Pääruoat",
     category_main_desc: "Arkiruokia ja sunnuntailounaita.",
-    category_soups_title: "Keitot ja kastikkeet",
-    category_soups_desc: "Lämpimiä keittoja, liemiä ja kastikkeita aterian seuraksi.",
+    category_soups_title: "Keitot, padat ja kastikkeet",
+    category_soups_desc: "Lämpimiä keittoja, pataruokia, kastikkeita ja muita haudutettuja ruokia.",
     category_desserts_title: "Jälkiruoat ja leivonnaiset",
     category_desserts_desc: "Kakkuja, makeisia ja leivonnaisia makeaksi lopuksi.",
     category_explore: "Katso reseptit",
 
     page_main_title: "Pääruoat",
     page_main_intro: "Reseptejä arkeen ja juhlapyhien lounaille.",
-    page_soups_title: "Keitot ja kastikkeet",
-    page_soups_intro: "Lämpimiä keittoja ja kastikkeita meidän keittiöstämme.",
+    page_soups_title: "Keitot, padat ja kastikkeet",
+    page_soups_intro: "Lämpimiä keittoja, pataruokia ja kastikkeita meidän keittiöstämme.",
     page_desserts_title: "Jälkiruoat ja leivonnaiset",
     page_desserts_intro: "Kakkuja ja makeisia joka tilaisuuteen.",
 

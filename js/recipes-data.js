@@ -23,7 +23,7 @@
 
      - "category" must be exactly one of these three (copy-paste one):
            "main-dishes"     → Glavna jela / Main Dishes
-           "soups-sauces"    → Supe i sosovi / Soups & Sauces
+           "soups-sauces"    → Supe, čorbe, sosovi i jela na kašiku / Soups, Stews & Sauces
            "desserts"        → Deserti i slatkiši / Desserts & Pastries
 
      - "image" is the path to a photo of the finished dish. If you don't
@@ -846,7 +846,7 @@ const RECIPES = [
 
   {
     id: "grasak-virsle",
-    category: "main-dishes",
+    category: "soups-sauces",
     image: "",
     servings: "",
     sr: {

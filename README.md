@@ -74,7 +74,7 @@ sections; if an English or Finnish translation is missing, the app falls
 back to the Serbian text and displays a notice.
 
 ### Current recipe collection
-The app currently contains 17 recipes: 10 main dishes, 3 soups and sauces,
+The app currently contains 17 recipes: 9 main dishes, 4 soups, stews and sauces,
 and 4 desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
 project root for reference. Recipes that appear only in its contents list
 or lack complete preparation instructions have not been added yet. The
@@ -115,7 +115,7 @@ bubina-livada/
 ├── render.yaml            Render static-site deployment blueprint
 ├── index.html              Home page
 ├── main-dishes.html        "Glavna jela" category page
-├── soup-and-sauces.html    "Supe i sosovi" category page
+├── soup-and-sauces.html    Soups, stews, sauces, and spoon dishes category page
 ├── desserts.html           "Deserti i slatkiši" category page
 ├── recipe.html             Single recipe page (works for every recipe)
 ├── about.html               "Naša priča" / tribute story page
