@@ -39,6 +39,9 @@
        own line, wrapped in quotes, with a comma at the end. Add or
        remove as many lines as you need.
 
+     - "servings" and "timeNotes" are optional. Only add them when the
+       recipe source gives a reliable yield or timing; do not guess.
+
        Ingredient text is translated as display text; the portion scaler
        adjusts numeric amounts while leaving ratios and "to taste" items alone.
        For exact serving conversion in the future, store amount, unit and
@@ -95,6 +98,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Pečenje: oko 1 sat.",
+      en: "Bake: about 1 hour.",
+      fi: "Paisto: noin 1 tunti.",
+    },
     sr: {
       title: "Pilav sa piletinom",
       description: "Domaći pilav od piletine, povrća i pirinča, zapečen u rerni.",
@@ -182,6 +190,11 @@ const RECIPES = [
     category: "soups-sauces",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Vremena kuvanja po fazama: 10, 15-20, 15-20 i oko 10 minuta.",
+      en: "Cooking times by stage: 10, 15-20, 15-20, and about 10 minutes.",
+      fi: "Kypsennysajat vaiheittain: 10, 15-20, 15-20 ja noin 10 minuuttia.",
+    },
     sr: {
       title: "Pileći paprikaš",
       description: "Gusti domaći paprikaš od piletine i povrća sa mekim noklicama.",
@@ -272,6 +285,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Pečenje: oko 1 sat; odmor: 15-20 minuta.",
+      en: "Bake: about 1 hour; rest: 15-20 minutes.",
+      fi: "Paisto: noin 1 tunti; vetäytyminen: 15-20 minuuttia.",
+    },
     sr: {
       title: "Lazanje",
       description: "Zapečene lazanje sa sosom od mlevenog mesa i kremastim sirom.",
@@ -377,6 +395,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Piletina: 5-7 minuta; sos: 10-15 minuta; završno krčkanje: oko 5 minuta.",
+      en: "Chicken: 5-7 minutes; sauce: 10-15 minutes; final simmer: about 5 minutes.",
+      fi: "Kana: 5-7 minuuttia; kastike: 10-15 minuuttia; lopuksi haudutus: noin 5 minuuttia.",
+    },
     sr: {
       title: "Pasta sa piletinom i paradajzom",
       description: "Testenina sa komadima piletine u bogatom sosu od paradajza, belog luka i začinskog bilja.",
@@ -464,6 +487,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "2 osobe",
+    timeNotes: {
+      sr: "Odmaranje testa: 24 sata; pečenje pice: 8-10 minuta.",
+      en: "Dough rest: 24 hours; bake pizza: 8-10 minutes.",
+      fi: "Taikinan kohotus: 24 tuntia; pizzan paisto: 8-10 minuuttia.",
+    },
     sr: {
       title: "Testo za picu (Juhin recept)",
       description: "Testo za picu sa dugim, hladnim odmaranjem koje daje vazdušastu i rastegljivu koru.",
@@ -527,6 +555,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "3 srednje pice",
+    timeNotes: {
+      sr: "Dizanje testa: oko 30 minuta.",
+      en: "Dough rise: about 30 minutes.",
+      fi: "Taikinan kohotus: noin 30 minuuttia.",
+    },
     sr: {
       title: "Testo za picu (mamin recept)",
       description: "Jednostavno domaće testo za tri srednje pice, sa svežim kvascem.",
@@ -593,6 +626,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Kuvanje makarona: oko 10 minuta; pečenje: 1 sat; odmor: 10 minuta.",
+      en: "Cook macaroni: about 10 minutes; bake: 1 hour; rest: 10 minutes.",
+      fi: "Makaronien keitto: noin 10 minuuttia; paisto: 1 tunti; vetäytyminen: 10 minuuttia.",
+    },
     sr: {
       title: "Makaronilaatikko",
       description: "Zapečeni makaroni sa mlevenim mesom u mlečno-jajnoj smesi, sa sirom odozgo.",
@@ -668,6 +706,11 @@ const RECIPES = [
     category: "soups-sauces",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Krčkanje piletine: oko 30 minuta; nakon zgušnjavanja kuvati još 10-15 minuta.",
+      en: "Simmer the chicken for about 30 minutes; after thickening, cook another 10-15 minutes.",
+      fi: "Hauduta kanaa noin 30 minuuttia; suurustamisen jälkeen kypsennä vielä 10-15 minuuttia.",
+    },
     sr: {
       title: "Pileći saft",
       description: "Dinstana piletina sa lukom, šargarepom i paprikom u gustom, blago slatko-slanom sosu.",
@@ -752,6 +795,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Krčkanje piletine u sosu: 35-45 minuta.",
+      en: "Simmer chicken in the sauce: 35-45 minutes.",
+      fi: "Kanan haudutus kastikkeessa: 35-45 minuuttia.",
+    },
     sr: {
       title: "Piletina u sosu od kurkume",
       description: "Piletina i povrće kuvani u kokosovom mleku sa kurkumom, karijem i začinskim biljem.",
@@ -849,6 +897,11 @@ const RECIPES = [
     category: "soups-sauces",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Krčkanje ukupno: oko 40 minuta.",
+      en: "Total simmering time: about 40 minutes.",
+      fi: "Haudutusaika yhteensä: noin 40 minuuttia.",
+    },
     sr: {
       title: "Grašak sa viršlama",
       description: "Domaći grašak sa viršlama, krompirom i povrćem u blagom pilećem sosu.",
@@ -930,6 +983,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Lagano kuvanje ćufti u sosu: oko 1 sat.",
+      en: "Gently simmer the meatballs in the sauce: about 1 hour.",
+      fi: "Lihapullien haudutus kastikkeessa: noin 1 tunti.",
+    },
     sr: {
       title: "Domaće ćufte u sosu od paradajza",
       description: "Mekane domaće ćufte od mešanog mesa i pirinča, lagano kuvane direktno u paradajz sosu.",
@@ -1014,6 +1072,11 @@ const RECIPES = [
     category: "main-dishes",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Ceđenje tikvica: najmanje 1 sat.",
+      en: "Drain the zucchini: at least 1 hour.",
+      fi: "Kesäkurpitsojen valutusaika: vähintään 1 tunti.",
+    },
     sr: {
       title: "Pržene tikvice",
       description: "Sočne pržene tikvice sa sirom, hrskave spolja, a mekane iznutra — klasik iz domaće kuhinje.",
@@ -1086,6 +1149,11 @@ const RECIPES = [
     category: "soups-sauces",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Kuvanje spanaća u sosu: oko 10 minuta.",
+      en: "Cook the spinach in the sauce: about 10 minutes.",
+      fi: "Pinaatin kypsennys kastikkeessa: noin 10 minuuttia.",
+    },
     sr: {
       title: "Sos od spanaća",
       description: "Kremasti sos od spanaća sa belim lukom, dobar kao prilog uz glavno jelo.",
@@ -1218,6 +1286,11 @@ const RECIPES = [
     category: "desserts",
     image: "",
     servings: "",
+    timeNotes: {
+      sr: "Kuvanje griza: oko 10 minuta; odmor: nekoliko minuta.",
+      en: "Cook the semolina: about 10 minutes; rest for a few minutes.",
+      fi: "Mannapuuron keitto: noin 10 minuuttia; anna vetäytyä muutama minuutti.",
+    },
     sr: {
       title: "Griz",
       description: "Jednostavan griz na mleku, poslužen topao kao brz slatki obrok ili desert.",
@@ -1353,6 +1426,11 @@ const RECIPES = [
    category: "desserts",
    image: "",
    servings: "",
+    timeNotes: {
+      sr: "Pečenje: 30-35 minuta.",
+      en: "Bake: 30-35 minutes.",
+      fi: "Paisto: 30-35 minuuttia.",
+    },
    sr: {
      title: "Proja",
      description: "Tradicionalni recept za proju, jednostavno i brzo jelo od kukuruznog brašna.",

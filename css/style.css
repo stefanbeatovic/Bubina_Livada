@@ -958,13 +958,95 @@ main { flex: 1; }
 
 @media print {
   body { display: block; background: #fff; color: #000; }
-  .site-header, .site-footer, .recipe-actions, .recipe-scale-control, .recipe-scale-hint, .back-link, .stitch-divider { display: none !important; }
+  .site-header, .site-footer, .recipe-actions, .recipe-scale-control, .recipe-scale-hint, .cooking-mode, .back-link, .stitch-divider { display: none !important; }
   .recipe-detail { padding: 0; }
   .recipe-title-block { padding-top: 0; }
   .recipe-hero-media { display: none; }
   .recipe-body { grid-template-columns: 0.8fr 1.2fr; gap: 28px; }
   .ingredients-box { position: static; box-shadow: none; }
   .ingredient-check input { display: none; }
+}
+
+.shopping-list-page { padding-bottom: 64px; }
+.shopping-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 20px;
+}
+.shopping-list-toolbar p { margin: 0; color: var(--color-ink-soft); }
+.shopping-list-groups { display: flex; flex-direction: column; }
+.shopping-list-group {
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--color-border);
+}
+.shopping-list-group header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shopping-list-group h2 { font-size: 1.4rem; }
+.shopping-list-group ul { max-width: 720px; list-style: none; }
+.shopping-list-group li { padding: 8px 0; border-bottom: 1px solid var(--color-border); }
+.shopping-remove-recipe {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-red-deep);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cooking-mode {
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(86vh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 24px 80px rgba(20, 32, 25, 0.28);
+}
+.cooking-mode::backdrop { background: rgba(24, 34, 28, 0.68); }
+.cooking-mode-content { padding: clamp(22px, 5vw, 42px); }
+.cooking-mode-content header,
+.cooking-mode-content footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cooking-mode-content header p { margin: 0; color: var(--color-ink-soft); font-weight: 600; }
+.cooking-mode-close {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font: inherit;
+}
+.cooking-mode-content h2 { margin: 28px 0 16px; }
+.cooking-mode-step {
+  min-height: 170px;
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1.55;
+}
+.cooking-mode-content footer { justify-content: flex-end; margin-top: 28px; }
+.cooking-mode-content button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .shopping-list-toolbar { align-items: flex-start; }
+  .shopping-list-group header { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .shopping-list-group h2 { margin-bottom: 6px; }
+  .cooking-mode-step { min-height: 220px; }
 }
 
 /* Keep the portion control on its own row so it cannot collide with the recipe steps. */
@@ -1238,7 +1320,7 @@ main { flex: 1; }
 .footer-tribute { color: #46534A; }
 .footer-meta { color: #566259; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1160px) {
   .nav-toggle { display: flex; }
   .site-nav {
     display: none;

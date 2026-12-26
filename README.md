@@ -38,7 +38,14 @@ and the browser address.
 - Search category recipes by name, description, or ingredient.
 - Save recipes in this browser and filter a category to show saved recipes.
 - Scale recipe quantities from 0.25× to 10×; numeric amounts scale while ratios and “to taste” items stay unchanged.
+- Add recipe ingredients to a persistent shopping list, check them off, and remove finished recipe groups.
+- Use cooking mode to follow one preparation step at a time.
+- See translated timing notes on recipes when the source provides explicit durations.
 - Check off ingredients while cooking, or print a recipe from its detail page.
+
+The portion multiplier scales written quantities. Exact conversion to a
+chosen serving count is not available yet because most recipes do not state
+their original yield; no serving counts are guessed.
 
 ---
 
@@ -53,7 +60,9 @@ step-by-step instructions written directly inside the comments. In short:
 3. Fill in the Serbian (`sr`), English (`en`), and Finnish (`fi`) title,
    description, ingredients, and instructions.
 4. Set `category` to `"main-dishes"`, `"soups-sauces"`, or `"desserts"`.
-5. Save the file and refresh the browser.
+5. Add `servings` or translated `timeNotes` only when the recipe source
+   provides reliable information; otherwise leave them unspecified.
+6. Save the file and refresh the browser.
 
 The recipe will automatically appear on the right category page, and get
 its own recipe page — you don't need to create any new HTML files.
@@ -116,6 +125,7 @@ bubina-livada/
 ├── index.html              Home page
 ├── main-dishes.html        "Glavna jela" category page
 ├── soup-and-sauces.html    Soups, stews, sauces, and spoon dishes category page
+├── shopping-list.html      Persistent shopping list
 ├── desserts.html           "Deserti i slatkiši" category page
 ├── recipe.html             Single recipe page (works for every recipe)
 ├── about.html               "Naša priča" / tribute story page
