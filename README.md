@@ -73,7 +73,7 @@ sections; if an English or Finnish translation is missing, the app falls
 back to the Serbian text and displays a notice.
 
 ### Current recipe collection
-The app currently contains 15 recipes: 8 main dishes, 3 soups and sauces,
+The app currently contains 17 recipes: 10 main dishes, 3 soups and sauces,
 and 4 desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
 project root for reference. Recipes that appear only in its contents list
 or lack complete preparation instructions have not been added yet. The
