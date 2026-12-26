@@ -437,8 +437,6 @@ button {
   font-weight: 700;
   font-size: 0.88rem;
 }
-.recipe-card-link::after { content: " →"; }
-
 .empty-state {
   text-align: center;
   padding: 48px 24px;
