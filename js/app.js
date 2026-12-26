@@ -160,6 +160,53 @@ function escapeHTML(str) {
   return div.innerHTML;
 }
 
+const INGREDIENT_AMOUNT = String.raw`(?:\d+\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[¼½¾])`;
+const INGREDIENT_AMOUNT_PATTERN = new RegExp(
+  `(^|[\\s(])(${INGREDIENT_AMOUNT})(?:\\s*([–-])\\s*(${INGREDIENT_AMOUNT}))?`,
+  "g"
+);
+
+function parseIngredientAmount(value) {
+  const normalized = value.trim().replace(/\s+/g, " ");
+  const mixedFraction = normalized.match(/^(\d+) (\d+)\s*\/\s*(\d+)$/);
+  if (mixedFraction) {
+    return Number(mixedFraction[1]) + Number(mixedFraction[2]) / Number(mixedFraction[3]);
+  }
+
+  const fraction = normalized.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+
+  const unicodeFractions = { "¼": 0.25, "½": 0.5, "¾": 0.75 };
+  if (unicodeFractions[normalized] !== undefined) return unicodeFractions[normalized];
+  return Number(normalized.replace(",", "."));
+}
+
+function formatIngredientAmount(value, lang) {
+  const rounded = Math.round(value * 100) / 100;
+  return new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(rounded);
+}
+
+function scaleIngredientText(ingredient, multiplier, lang) {
+  if (multiplier === 1) return ingredient;
+
+  return ingredient.replace(
+    INGREDIENT_AMOUNT_PATTERN,
+    (match, prefix, firstAmount, rangeSeparator, secondAmount, offset, source) => {
+      const amountStart = offset + prefix.length;
+      const amountEnd = offset + match.length;
+      const beforeAmount = source.slice(0, amountStart);
+      const afterAmount = source.slice(amountEnd);
+      if (/\d\s*:\s*$/.test(beforeAmount) || /^\s*:\s*\d/.test(afterAmount)) return match;
+
+      const scaledFirst = formatIngredientAmount(parseIngredientAmount(firstAmount) * multiplier, lang);
+      const scaledRange = secondAmount
+        ? `${rangeSeparator}${formatIngredientAmount(parseIngredientAmount(secondAmount) * multiplier, lang)}`
+        : "";
+      return `${prefix}${scaledFirst}${scaledRange}`;
+    }
+  );
+}
+
 /* -------------------------------------------------------------------------
    Category listing pages (main-dishes / soups-sauces / desserts)
    ------------------------------------------------------------------------- */
@@ -299,7 +346,17 @@ function renderRecipeDetail() {
       <div class="recipe-body">
         <div class="ingredients-box">
           <div class="stitch-divider"></div>
-          <h2>${t("recipe_ingredients")}</h2>
+          <div class="ingredient-heading">
+            <h2>${t("recipe_ingredients")}</h2>
+            <div class="recipe-scale-control">
+              <span id="recipeScaleLabel">${t("recipe_scale_label")}</span>
+              <button type="button" class="recipe-scale-step" data-scale-step="-0.5" aria-label="${t("recipe_scale_down")}">−</button>
+              <input id="recipeScale" type="number" min="0.25" max="10" step="0.25" value="1" aria-labelledby="recipeScaleLabel">
+              <span class="recipe-scale-unit" aria-hidden="true">×</span>
+              <button type="button" class="recipe-scale-step" data-scale-step="0.5" aria-label="${t("recipe_scale_up")}">+</button>
+            </div>
+          </div>
+          <p class="recipe-scale-hint">${t("recipe_scale_hint")}</p>
           <ul>
             ${content.ingredients.map((i) => `<li><label class="ingredient-check"><input type="checkbox"><span>${escapeHTML(i)}</span></label></li>`).join("")}
           </ul>
@@ -316,6 +373,26 @@ function renderRecipeDetail() {
       <a class="back-link" href="${categoryBackHref}">${t("recipe_back_to")}</a>
     </div>
   `;
+
+  const scaleInput = container.querySelector("#recipeScale");
+  const ingredientLabels = container.querySelectorAll(".ingredient-check span");
+  const updateIngredientScale = () => {
+    const multiplier = Number(scaleInput.value);
+    if (!Number.isFinite(multiplier) || multiplier < 0.25 || multiplier > 10) return;
+    content.ingredients.forEach((ingredient, index) => {
+      ingredientLabels[index].textContent = scaleIngredientText(ingredient, multiplier, lang);
+    });
+  };
+
+  scaleInput.addEventListener("input", updateIngredientScale);
+  container.querySelectorAll(".recipe-scale-step").forEach((button) => {
+    button.addEventListener("click", () => {
+      const current = Number(scaleInput.value) || 1;
+      const next = Math.min(10, Math.max(0.25, current + Number(button.dataset.scaleStep)));
+      scaleInput.value = String(Math.round(next * 100) / 100);
+      updateIngredientScale();
+    });
+  });
 
   const saveButton = container.querySelector(".recipe-detail-save");
   saveButton.addEventListener("click", () => {
