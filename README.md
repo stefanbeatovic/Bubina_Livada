@@ -100,8 +100,8 @@ Find the line you want to change and edit the text between the quotes.
 
 Worth personalizing early on:
 - `home_intro` — the paragraph on the home page under the title.
-- `about_p1` / `about_p2` — the story on the "Naša priča" / "Our Story"
-  page (also editable directly in `about.html`).
+- `about_p1`, `about_p2`, and `about_p3` — the story on the "Naša priča" /
+   "Our Story" page, written in Serbian, English, and Finnish.
 - `footer_tribute` — the line in the footer of every page.
 
 ---

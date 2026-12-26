@@ -24,8 +24,8 @@ const UI_STRINGS = {
     nav_home: "Početna",
     nav_main: "Glavna jela",
     nav_soups: "Supe i jela na kašiku",
-    nav_shopping: "Lista za kupovinu",
     nav_desserts: "Deserti i slatkiši",
+    nav_shopping: "Lista za kupovinu",
     nav_about: "Naša priča",
     nav_menu: "Meni",
 
@@ -93,8 +93,9 @@ const UI_STRINGS = {
 
     about_title: "Naša priča",
     // EDIT ME: write the story of your mother and these recipes here.
-    about_p1: "Bubina Livada je nastala iz želje da recepti moje majke ne ostanu samo u sećanju, već i zapisani, sačuvani i dostupni svima koji ih vole.",
-    about_p2: "Svaki recept ovde je testiran, probavan i pravljen mnogo puta u našoj kuhinji. Nadam se da će vam doneti isto toliko radosti koliko su doneli i nama.",
+    about_p1: "Odrastao sam uz mamine šerpe i oduvek sam voleo njeno kuvanje. Tek kasnije, kada sam odrastao, shvatio sam koliko domaća kuhinja znači. Kod nas se uglavnom spremala sveža hrana; retko smo naručivali iz restorana ili jeli gotove zamrznute obroke. Bio sam privilegovan što sam odrastao uz kvalitetnu, ukusnu, domaću hranu.",
+    about_p2: "To iskustvo prenosim svojoj deci. Zato skupljam mamine recepte i čuvam ih ovde, kako bi i oni jednog dana umeli da pripremaju dobru, ukusnu i zdravu hranu za sebe i svoje porodice. Kuhinja mi je jedna od najvažnijih prostorija u domu. Spreman sam da se odreknem mnogih pogodnosti, ali oko dobre kuhinje ne pravim kompromise.",
+    about_p3: "Nedeljni ručkovi su uvek bili važni u našoj porodici. Moje košarkaške utakmice ponekad su me sprečavale da budem za stolom, ali smo se okupljali kad god smo mogli, a porodica je čuvala taj običaj i kada smo odrasli i imali svoje obaveze. Srpska kuhinja je više od recepata: ona čuva regionalno i porodično nasleđe, neguje gostoprimstvo i okuplja ljude oko stola. Želim da tu ljubav prema domaćoj hrani prenesem i svojoj deci.",
 
     footer_tribute: "Napravljeno sa ljubavlju, u sećanje na moju majku.",
     footer_rights: "Bubina Livada — porodični recepti",
@@ -110,8 +111,8 @@ const UI_STRINGS = {
     nav_home: "Home",
     nav_main: "Main Dishes",
     nav_soups: "Soups & Stews",
-    nav_shopping: "Shopping List",
     nav_desserts: "Desserts & Pastries",
+    nav_shopping: "Shopping List",
     nav_about: "Our Story",
     nav_menu: "Menu",
 
@@ -175,8 +176,9 @@ const UI_STRINGS = {
     empty_category: "Recipes for this section are coming soon.",
 
     about_title: "Our Story",
-    about_p1: "Bubina Livada was born from a wish to keep my mother's recipes not only in memory, but written down, preserved, and shared with everyone who loves them.",
-    about_p2: "Every recipe here has been tested, tasted, and made many times in our kitchen. I hope it brings you as much joy as it has brought us.",
+    about_p1: "I grew up around my mother's pots and always loved her cooking. Only later, as an adult, did I understand what home cooking means. In our home, food was almost always made fresh; we rarely ordered from restaurants or ate ready-made frozen meals. I was fortunate to grow up with good-quality, delicious home-cooked food.",
+    about_p2: "I want to pass that experience on to my children. That's why I'm gathering my mother's recipes here, so one day they can make wholesome, tasty food for themselves and their own families. The kitchen is one of the most important rooms in my home. I'm willing to give up many conveniences, but I won't compromise on having a good kitchen.",
+    about_p3: "Sunday lunches have always mattered to our family. My basketball games sometimes kept me from the table, but whenever we could, we gathered together; that tradition continued even as we grew up and took on lives of our own. Serbian cuisine is more than a collection of recipes: it carries regional and family heritage, expresses hospitality, and brings people together around the table. I want to pass that love of home cooking on to my children.",
 
     footer_tribute: "Made with love, in memory of my mother.",
     footer_rights: "Bubina Livada — family recipes",
@@ -192,8 +194,8 @@ const UI_STRINGS = {
     nav_home: "Etusivu",
     nav_main: "Pääruoat",
     nav_soups: "Keitot ja padat",
-    nav_shopping: "Ostoslista",
     nav_desserts: "Jälkiruoat ja leivonnaiset",
+    nav_shopping: "Ostoslista",
     nav_about: "Meidän tarinamme",
     nav_menu: "Valikko",
 
@@ -257,8 +259,9 @@ const UI_STRINGS = {
     empty_category: "Tämän osion reseptit ovat tulossa pian.",
 
     about_title: "Meidän tarinamme",
-    about_p1: "Bubina Livada syntyi halusta säilyttää äitini reseptit paitsi muistoissa, myös kirjoitettuna, tallennettuna ja jaettuna kaikille, jotka niistä pitävät.",
-    about_p2: "Jokainen resepti tässä on testattu, maistettu ja valmistettu monta kertaa meidän keittiössämme. Toivon, että se tuo sinulle yhtä paljon iloa kuin se on tuonut meille.",
+    about_p1: "Kasvoin äitini kattiloiden ja patojen parissa ja rakastin aina hänen ruoanlaittoaan. Vasta myöhemmin aikuisena ymmärsin, mitä kotiruoka merkitsee. Meillä ruoka valmistettiin lähes aina tuoreista aineksista; tilasimme harvoin ravintolasta emmekä juuri syöneet kaupasta ostettuja valmisaterioita. Olin etuoikeutettu saadessani kasvaa laadukkaan ja herkullisen kotiruoan parissa.",
+    about_p2: "Haluan siirtää tämän kokemuksen lapsilleni. Siksi kokoan äitini reseptejä tänne, jotta he voivat jonain päivänä valmistaa hyvää, maukasta ja terveellistä ruokaa itselleen ja omille perheilleen. Keittiö on yksi kotini tärkeimmistä huoneista. Olen valmis luopumaan monista mukavuuksista, mutta hyvästä keittiöstä en tingi.",
+    about_p3: "Sunnuntailounaat ovat aina olleet perheellemme tärkeitä. Koripallo-otteluni estivät minua joskus pääsemästä pöytään, mutta kokoonnuimme aina kun pystyimme; tapa jatkui vielä aikuistuttuammekin ja omien kiireidemme keskellä. Serbialainen ruokakulttuuri on muutakin kuin reseptejä: se säilyttää alueellista ja perheen perintöä, vaalii vieraanvaraisuutta ja kokoaa ihmiset saman pöydän ääreen. Haluan välittää kotiruoan arvostuksen myös lapsilleni.",
 
     footer_tribute: "Tehty rakkaudella, äitini muistoksi.",
     footer_rights: "Bubina Livada — perheen reseptit",
