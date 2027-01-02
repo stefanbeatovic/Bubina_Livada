@@ -7,6 +7,8 @@
   <meta name="description" content="Recepti za glavna jela — Bubina Livada.">
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://bubina-livada.onrender.com/main-dishes.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +62,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
           <input id="recipeSearch" type="search" data-i18n-placeholder="recipe_search_placeholder" placeholder="Search by name or ingredient">
         </label>
+        <label class="recipe-search ingredient-filter">
+          <span class="visually-hidden" data-i18n="ingredient_filter_label">Filter by ingredient</span>
+          <input id="recipeIngredientFilter" type="search" data-i18n-placeholder="ingredient_filter_placeholder" placeholder="npr. piletina, paradajz">
+        </label>
         <button id="savedFilter" class="saved-filter" type="button" aria-pressed="false">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
           <span data-i18n="recipe_saved_only">Saved</span>
@@ -77,6 +83,8 @@
     <div class="container footer-inner">
       <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
       <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+      <p class="footer-links"><a href="all-recipes.html" data-i18n="nav_all_recipes">Svi recepti</a></p>
+      <p class="footer-clock"><span data-i18n="footer_clock_label">Lokalno vreme</span>: <time id="localClock"></time></p>
     </div>
   </footer>
   <!-- =================== END FOOTER =================== -->

@@ -7,6 +7,8 @@
   <meta name="description" content="Bubina Livada — porodična kuvarska sveska sa receptima za glavna jela, supe, sosove i deserte.">
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://bubina-livada.onrender.com/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +103,19 @@
 
       </div>
     </section>
+
+    <section class="container home-discovery">
+      <img class="meadow-mark" src="images/meadow-wheat.svg" alt="" aria-hidden="true">
+      <div>
+        <h2 data-i18n="home_discovery_title">Šta ćemo danas kuvati?</h2>
+        <p data-i18n="home_discovery_text">Izaberi recept nasumično ili pretraži celu zbirku.</p>
+      </div>
+      <div class="home-discovery-actions">
+        <button class="recipe-action" id="randomRecipe" type="button" data-i18n="random_recipe">Izaberi nasumičan recept</button>
+        <a class="recipe-action" href="all-recipes.html" data-i18n="nav_all_recipes">Svi recepti</a>
+      </div>
+      <p class="random-recipe-result" id="randomRecipeResult" aria-live="polite"></p>
+    </section>
   </main>
 
   <!-- ===================== FOOTER (same on every page) ===================== -->
@@ -109,6 +124,8 @@
     <div class="container footer-inner">
       <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
       <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+      <p class="footer-links"><a href="all-recipes.html" data-i18n="nav_all_recipes">Svi recepti</a></p>
+      <p class="footer-clock"><span data-i18n="footer_clock_label">Lokalno vreme</span>: <time id="localClock"></time></p>
     </div>
   </footer>
   <!-- =================== END FOOTER =================== -->

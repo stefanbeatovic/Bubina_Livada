@@ -7,6 +7,8 @@
   <meta name="description" content="Priča iza Bubine Livade.">
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://bubina-livada.onrender.com/about.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,19 +55,22 @@
     </div>
 
     <div class="about-content container">
-      <!--
-        EDIT ME: this whole page is a good place to write more about your
-        mother and the story behind these recipes. The two paragraphs
-        below are placeholders — edit the matching text in
-        js/translations.js (look for about_p1 and about_p2) to personalize
-        them for all three languages, or just edit the Serbian text here
-        directly and translate the others when you're ready.
       <!-- The complete family story is maintained in all three languages in translations.js. -->
       <p data-i18n="about_p1">Odrastao sam uz mamine šerpe i oduvek sam voleo njeno kuvanje.</p>
       <p data-i18n="about_p2">To iskustvo prenosim svojoj deci.</p>
       <p data-i18n="about_p3">Nedeljni ručkovi su uvek bili važni u našoj porodici.</p>
+      <p data-i18n="about_p4">Neki recepti su jednostavni klasici, dok drugi traže više vremena i truda.</p>
+      <p data-i18n="about_p5">Nisu svi recepti mamini; zbirka uključuje i jela koja sam zavoleo u Finskoj i recepte koje sam sam osmislio.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stitch-divider stitch-divider--flip" aria-hidden="true"></div>
+    <div class="container footer-inner">
       <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
       <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+      <p class="footer-links"><a href="all-recipes.html" data-i18n="nav_all_recipes">Svi recepti</a></p>
+      <p class="footer-clock"><span data-i18n="footer_clock_label">Lokalno vreme</span>: <time id="localClock"></time></p>
     </div>
   </footer>
   <!-- =================== END FOOTER =================== -->

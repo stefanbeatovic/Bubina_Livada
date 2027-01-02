@@ -12,6 +12,8 @@
 const LANG_STORAGE_KEY = "bl_lang";
 const SAVED_RECIPES_KEY = "bl_saved_recipes";
 const SHOPPING_LIST_KEY = "bl_shopping_list";
+const RECIPE_STATE_PREFIX = "bl_recipe_state_";
+const ACTIVE_TIMERS_KEY = "bl_active_timers";
 const DEFAULT_LANG = "sr"; // the site's main language
 
 function getCurrentLang() {
@@ -97,6 +99,7 @@ function getPageTitle() {
     "main-dishes": `${t("page_main_title")} — ${site}`,
     "soups-sauces": `${t("page_soups_title")} — ${site}`,
     desserts: `${t("page_desserts_title")} — ${site}`,
+    "all-recipes": `${t("all_recipes_title")} — ${site}`,
     about: `${t("about_title")} — ${site}`,
     "shopping-list": `${t("shopping_title")} — ${site}`,
     recipe: site,
@@ -140,6 +143,12 @@ function setupLangSwitch() {
       setCurrentLang(btn.getAttribute("data-lang"));
       // Re-render everything for the new language without a full reload.
       applyTranslations();
+      window.localClockUpdate?.();
+      const backToTop = document.getElementById("backToTop");
+      if (backToTop) {
+        backToTop.setAttribute("aria-label", t("back_to_top"));
+        backToTop.title = t("back_to_top");
+      }
       buttons.forEach((b) =>
         b.classList.toggle("active", b === btn)
       );
@@ -194,8 +203,8 @@ function escapeHTML(str) {
 // Scale numeric values in localized ingredient text; leave ratios and unmeasured amounts intact.
 const INGREDIENT_AMOUNT = String.raw`(?:\d+\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[¼½¾])`;
 const INGREDIENT_AMOUNT_PATTERN = new RegExp(
-  `(^|[\\s(])(${INGREDIENT_AMOUNT})(?:\\s*([–-])\\s*(${INGREDIENT_AMOUNT}))?`,
-  "g"
+  `^((?:[^:]+:\\s*)?(?:(?:do|up to|enintään)\\s*)?)(${INGREDIENT_AMOUNT})(?:\\s*([–-])\\s*(${INGREDIENT_AMOUNT}))?(?=\\s|$)`,
+  "i"
 );
 
 function parseIngredientAmount(value) {
@@ -218,25 +227,57 @@ function formatIngredientAmount(value, lang) {
   return new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(rounded);
 }
 
+// Convert the leading quantity to a small structured record for scaling and ingredient filtering.
+function structureIngredientAmount(source) {
+  const match = source.match(INGREDIENT_AMOUNT_PATTERN);
+  if (!match) return { source, amount: null, unit: "", name: source };
+
+  const [, prefix, firstAmount, , secondAmount] = match;
+  const remainder = source.slice(match[0].length);
+  if (/^\d+(?:[.,]\d+)?\s*:$/.test(prefix) || /^\s*:\s*\d/.test(remainder)) {
+    return { source, amount: null, unit: "", name: source };
+  }
+
+  const unitMatch = remainder.match(/^\s*(kg|g|mg|ml|dl|cl|l|tbsp|tsp|cup|cups|tablespoons?|teaspoons?|kašik(?:a|e|u)|kašičic(?:a|e|u)|kašikica|kašikice|kašikama|kašičicama|jaja|komada|kom|decilitar(?:a)?|mililitar(?:a)?|gram(?:a|i)?|ruokalusik(?:a|allista|kaa)|teelusik(?:a|allista|kaa)|desilitra(?:a)?|millilitra(?:a)?|gramma(?:a)?|kpl)\b/i);
+  const unit = unitMatch ? unitMatch[1] : "";
+  const name = `${prefix}${remainder.slice(unitMatch ? unitMatch[0].length : 0)}`.trim();
+  const firstValue = parseIngredientAmount(firstAmount);
+  const amount = secondAmount
+    ? (firstValue + parseIngredientAmount(secondAmount)) / 2
+    : firstValue;
+  return { source, prefix, amount, unit, name };
+}
+
 function scaleIngredientText(ingredient, multiplier, lang) {
-  if (multiplier === 1) return ingredient;
+  const structured = structureIngredientAmount(ingredient);
+  if (structured.amount === null || (multiplier === 1 && !/\d\s*[-–]\s*\d/.test(ingredient))) return ingredient;
+  const match = ingredient.match(INGREDIENT_AMOUNT_PATTERN);
+  const scaledAmount = formatIngredientAmount(structured.amount * multiplier, lang);
+  return `${structured.prefix}${scaledAmount}${ingredient.slice(match[0].length)}`;
+}
 
-  return ingredient.replace(
-    INGREDIENT_AMOUNT_PATTERN,
-    (match, prefix, firstAmount, rangeSeparator, secondAmount, offset, source) => {
-      const amountStart = offset + prefix.length;
-      const amountEnd = offset + match.length;
-      const beforeAmount = source.slice(0, amountStart);
-      const afterAmount = source.slice(amountEnd);
-      if (/\d\s*:\s*$/.test(beforeAmount) || /^\s*:\s*\d/.test(afterAmount)) return match;
+const INGREDIENT_TAGS = [
+  { sr: "piletina", en: "chicken", fi: "kana", match: { sr: /pilet|pileć/i, en: /chicken/i, fi: /kan|broileri/i } },
+  { sr: "paradajz", en: "tomato", fi: "tomaatti", match: { sr: /paradajz/i, en: /tomato/i, fi: /tomaatt/i } },
+  { sr: "krompir", en: "potato", fi: "peruna", match: { sr: /krompir/i, en: /potato/i, fi: /perun/i } },
+  { sr: "sir", en: "cheese", fi: "juusto", match: { sr: /sir|kačkavalj/i, en: /cheese/i, fi: /juust/i } },
+  { sr: "pirinač", en: "rice", fi: "riisi", match: { sr: /pirinač|pirinč/i, en: /rice/i, fi: /riis/i } },
+  { sr: "luk", en: "onion", fi: "sipuli", match: { sr: /luk|crni luk/i, en: /onion/i, fi: /sipul/i } },
+  { sr: "jabuka", en: "apple", fi: "omena", match: { sr: /jabuk/i, en: /apple/i, fi: /omen/i } },
+  { sr: "riba", en: "fish", fi: "kala", match: { sr: /riba|losos/i, en: /fish|salmon/i, fi: /kala|lohi/i } },
+  { sr: "losos", en: "salmon", fi: "lohi", match: { sr: /losos/i, en: /salmon/i, fi: /lohi/i } },
+];
 
-      const scaledFirst = formatIngredientAmount(parseIngredientAmount(firstAmount) * multiplier, lang);
-      const scaledRange = secondAmount
-        ? `${rangeSeparator}${formatIngredientAmount(parseIngredientAmount(secondAmount) * multiplier, lang)}`
-        : "";
-      return `${prefix}${scaledFirst}${scaledRange}`;
-    }
-  );
+function getRecipeState(id) {
+  try {
+    return JSON.parse(localStorage.getItem(`${RECIPE_STATE_PREFIX}${id}`) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveRecipeState(id, state) {
+  localStorage.setItem(`${RECIPE_STATE_PREFIX}${id}`, JSON.stringify(state));
 }
 
 /* -------------------------------------------------------------------------
@@ -248,22 +289,31 @@ function renderRecipeGrid(category) {
 
   const lang = getCurrentLang();
   const search = (document.getElementById("recipeSearch")?.value || "").trim().toLocaleLowerCase();
+  const ingredientSearch = (document.getElementById("recipeIngredientFilter")?.value || "").trim().toLocaleLowerCase();
+  const activeTagIndex = document.getElementById("ingredientTags")?.dataset.activeTag;
+  const activeTag = activeTagIndex === undefined ? null : INGREDIENT_TAGS[Number(activeTagIndex)];
+  const selectedCategory = document.getElementById("categoryFilter")?.value || category || "all";
   const savedOnly = document.getElementById("savedFilter")?.getAttribute("aria-pressed") === "true";
   const savedIds = new Set(getSavedRecipeIds());
   const items = RECIPES.filter((recipe) => {
-    if (recipe.category !== category || (savedOnly && !savedIds.has(recipe.id))) return false;
-    if (!search) return true;
+    if ((selectedCategory !== "all" && recipe.category !== selectedCategory) || (savedOnly && !savedIds.has(recipe.id))) return false;
     const content = getRecipeContent(recipe, lang);
-    return [content.title, content.description, ...content.ingredients]
-      .join(" ")
-      .toLocaleLowerCase()
-      .includes(search);
-  });
+    const allText = [content.title, content.description, ...content.ingredients].join(" ").toLocaleLowerCase();
+    if (search && !allText.includes(search)) return false;
+    if (activeTag && !activeTag.match[lang].test(content.ingredients.join(" "))) return false;
+    const ingredientTag = INGREDIENT_TAGS.find((tag) => tag[lang].toLocaleLowerCase() === ingredientSearch);
+    if (ingredientTag && !ingredientTag.match[lang].test(content.ingredients.join(" "))) return false;
+    if (ingredientSearch && !ingredientTag && !content.ingredients.some((line) => {
+      const structured = structureIngredientAmount(line);
+      return `${structured.name} ${line}`.toLocaleLowerCase().includes(ingredientSearch);
+    })) return false;
+    return true;
+  }).sort((a, b) => getRecipeContent(a, lang).title.localeCompare(getRecipeContent(b, lang).title, lang));
   const count = document.getElementById("recipeCount");
   if (count) count.textContent = t("recipe_count").replace("{count}", items.length);
 
   if (items.length === 0) {
-    const hasCategoryRecipes = RECIPES.some((recipe) => recipe.category === category);
+    const hasCategoryRecipes = selectedCategory === "all" || RECIPES.some((recipe) => recipe.category === selectedCategory);
     grid.innerHTML = `<div class="empty-state">${hasCategoryRecipes ? t("recipe_no_results") : t("empty_category")}</div>`;
     grid.classList.remove("recipe-grid");
     return;
@@ -301,9 +351,16 @@ function renderRecipeGrid(category) {
 
 function setupRecipeGridControls() {
   const search = document.getElementById("recipeSearch");
+  const ingredientSearch = document.getElementById("recipeIngredientFilter");
   const savedFilter = document.getElementById("savedFilter");
   const category = document.body.dataset.page;
   if (search) search.addEventListener("input", () => renderRecipeGrid(category));
+  if (ingredientSearch) ingredientSearch.addEventListener("input", () => {
+    const tags = document.getElementById("ingredientTags");
+    if (tags) delete tags.dataset.activeTag;
+    renderRecipeGrid(category);
+  });
+  document.getElementById("categoryFilter")?.addEventListener("change", () => renderRecipeGrid(category));
   if (savedFilter) {
     savedFilter.addEventListener("click", () => {
       const isActive = savedFilter.getAttribute("aria-pressed") === "true";
@@ -311,6 +368,34 @@ function setupRecipeGridControls() {
       renderRecipeGrid(category);
     });
   }
+  document.getElementById("clearRecipeFilters")?.addEventListener("click", () => {
+    if (search) search.value = "";
+    if (ingredientSearch) ingredientSearch.value = "";
+    const categoryFilter = document.getElementById("categoryFilter");
+    if (categoryFilter) categoryFilter.value = "all";
+    if (savedFilter) savedFilter.setAttribute("aria-pressed", "false");
+    const tags = document.getElementById("ingredientTags");
+    if (tags) delete tags.dataset.activeTag;
+    renderRecipeGrid(category);
+  });
+  renderIngredientTags();
+}
+
+function renderIngredientTags() {
+  const container = document.getElementById("ingredientTags");
+  if (!container) return;
+  const lang = getCurrentLang();
+  container.innerHTML = INGREDIENT_TAGS.map((tag, index) =>
+    `<button class="ingredient-tag" type="button" data-ingredient-tag="${index}">${escapeHTML(tag[lang])}</button>`
+  ).join("");
+  container.querySelectorAll("[data-ingredient-tag]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const field = document.getElementById("recipeIngredientFilter");
+      container.dataset.activeTag = button.dataset.ingredientTag;
+      if (field) field.value = "";
+      renderRecipeGrid(document.body.dataset.page);
+    });
+  });
 }
 
 function renderShoppingList() {
@@ -337,6 +422,7 @@ function renderShoppingList() {
   container.innerHTML = `
     <div class="shopping-list-toolbar">
       <p role="status" aria-live="polite">${t("shopping_count").replace("{count}", itemCount)}</p>
+      <button class="recipe-action" id="printShoppingList" type="button">${t("shopping_export")}</button>
       <button class="recipe-action" id="clearShoppingList" type="button">${t("shopping_clear")}</button>
     </div>
     <div class="shopping-list-groups">
@@ -378,11 +464,139 @@ function renderShoppingList() {
     setShoppingList([]);
     renderShoppingList();
   });
+  container.querySelector("#printShoppingList").addEventListener("click", () => window.print());
 }
 
 /* -------------------------------------------------------------------------
    Recipe detail page
    ------------------------------------------------------------------------- */
+function parseStepDurationSeconds(step) {
+  const minutePattern = "(?:minutes?|mins?|min|minuta|minut|minuti|minuuttia|minuutti)";
+  const hourPattern = "(?:hours?|hrs?|h|sat|sata|sati|tunti|tuntia|tunnin)";
+  const hours = step.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${hourPattern}(?:\\s*(?:i|and)?\\s*(\\d+)\\s*${minutePattern})?`, "i"));
+  if (hours) return Math.round((Number(hours[1].replace(",", ".")) * 3600) + (Number(hours[2]) || 0) * 60);
+
+  const range = step.match(new RegExp(`(\\d+)\\s*(?:-|–|to)\\s*(\\d+)\\s*${minutePattern}`, "i"));
+  if (range) return Math.round((Number(range[1]) + Number(range[2])) * 30);
+
+  const minutes = step.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${minutePattern}`, "i"));
+  return minutes ? Math.round(Number(minutes[1].replace(",", ".")) * 60) : null;
+}
+
+function formatTimerTime(seconds) {
+  const wholeSeconds = Math.max(0, Math.ceil(seconds));
+  const hours = Math.floor(wholeSeconds / 3600);
+  const minutes = Math.floor((wholeSeconds % 3600) / 60);
+  const remainder = wholeSeconds % 60;
+  return [hours, minutes, remainder].map((value) => String(value).padStart(2, "0")).join(":");
+}
+
+function formatTimerDurationLabel(seconds, lang) {
+  const minutes = Math.round(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  if (hours && remainingMinutes) return `${hours} h ${remainingMinutes} min`;
+  if (hours) return `${hours} h`;
+  return `${minutes} min`;
+}
+
+function getActiveTimers() {
+  try {
+    const timers = JSON.parse(localStorage.getItem(ACTIVE_TIMERS_KEY) || "[]");
+    return Array.isArray(timers) ? timers : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveActiveTimers(timers) {
+  localStorage.setItem(ACTIVE_TIMERS_KEY, JSON.stringify(timers));
+}
+
+function renderTimerPanel() {
+  const list = document.getElementById("timerList");
+  if (!list) return;
+  const timers = getActiveTimers();
+  list.innerHTML = timers.map((timer) => {
+    const seconds = timer.running ? Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000)) : timer.remaining;
+    return `
+      <li class="timer-item${timer.finished ? " is-finished" : ""}" data-timer-id="${escapeHTML(timer.id)}">
+        <div><strong>${escapeHTML(timer.label)}</strong><time data-timer-remaining>${formatTimerTime(seconds)}</time></div>
+        <div class="timer-controls">
+          ${timer.finished ? `<span role="status">${t("timer_finished")}</span>` : `<button type="button" data-timer-toggle>${timer.running ? t("timer_pause") : t("timer_resume")}</button>`}
+          <button type="button" data-timer-cancel aria-label="${t("timer_cancel")}">×</button>
+        </div>
+      </li>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-timer-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const timers = getActiveTimers();
+      const timer = timers.find((item) => item.id === button.closest("[data-timer-id]").dataset.timerId);
+      if (!timer) return;
+      if (timer.running) {
+        timer.remaining = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
+        timer.running = false;
+      } else {
+        timer.endsAt = Date.now() + timer.remaining * 1000;
+        timer.running = true;
+      }
+      saveActiveTimers(timers);
+      renderTimerPanel();
+    });
+  });
+  list.querySelectorAll("[data-timer-cancel]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.closest("[data-timer-id]").dataset.timerId;
+      saveActiveTimers(getActiveTimers().filter((timer) => timer.id !== id));
+      renderTimerPanel();
+    });
+  });
+}
+
+function startCookingTimer(seconds, label) {
+  const timers = getActiveTimers();
+  timers.push({
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    label,
+    remaining: seconds,
+    endsAt: Date.now() + seconds * 1000,
+    running: true,
+    finished: false,
+  });
+  saveActiveTimers(timers);
+  const panel = document.getElementById("timerPanel");
+  if (panel) panel.hidden = false;
+  renderTimerPanel();
+}
+
+function setupTimerUpdates() {
+  if (window.cookingTimerInterval) return;
+  window.cookingTimerInterval = window.setInterval(() => {
+    const timers = getActiveTimers();
+    let changed = false;
+    timers.forEach((timer) => {
+      if (timer.running && timer.endsAt <= Date.now()) {
+        timer.remaining = 0;
+        timer.running = false;
+        timer.finished = true;
+        changed = true;
+      }
+    });
+    if (changed) {
+      saveActiveTimers(timers);
+      renderTimerPanel();
+    } else {
+      document.querySelectorAll("[data-timer-id]").forEach((row) => {
+        const timer = timers.find((item) => item.id === row.dataset.timerId);
+        const display = row.querySelector("[data-timer-remaining]");
+        if (timer && display && timer.running) display.textContent = formatTimerTime((timer.endsAt - Date.now()) / 1000);
+      });
+    }
+  }, 1000);
+}
+
 function renderRecipeDetail() {
   const container = document.getElementById("recipeContent");
   if (!container) return;
@@ -406,6 +620,13 @@ function renderRecipeDetail() {
   }
 
   const content = getRecipeContent(recipe, lang);
+  const savedState = getRecipeState(recipe.id);
+  const initialScale = Number.isFinite(Number(savedState.scale)) && Number(savedState.scale) >= 0.25 && Number(savedState.scale) <= 10
+    ? Number(savedState.scale)
+    : 1;
+  const checkedIngredients = Array.isArray(savedState.ingredients) ? savedState.ingredients : [];
+  const completedSteps = Array.isArray(savedState.completedSteps) ? savedState.completedSteps : [];
+  const stepTimers = content.instructions.map(parseStepDurationSeconds);
   const categoryBackHref = {
     "main-dishes": "main-dishes.html",
     "soups-sauces": "soup-and-sauces.html",
@@ -424,6 +645,30 @@ function renderRecipeDetail() {
     ? `<span>${t("recipe_time_notes")}: ${escapeHTML(timingNote)}</span>`
     : "";
   const recipeMetaHTML = [servingsHTML, timingHTML].filter(Boolean).join("");
+
+  document.title = `${content.title} — ${t("siteName")}`;
+  const canonical = document.getElementById("canonicalUrl");
+  if (canonical) canonical.href = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(recipe.id)}`;
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  if (descriptionMeta) descriptionMeta.content = content.description;
+  let recipeSchema = document.getElementById("recipeStructuredData");
+  if (!recipeSchema) {
+    recipeSchema = document.createElement("script");
+    recipeSchema.id = "recipeStructuredData";
+    recipeSchema.type = "application/ld+json";
+    document.head.appendChild(recipeSchema);
+  }
+  recipeSchema.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    name: content.title,
+    description: content.description,
+    recipeCategory: t(categoryEyebrowKey(recipe.category)),
+    recipeIngredient: content.ingredients,
+    recipeInstructions: content.instructions.map((text) => ({ "@type": "HowToStep", text })),
+    inLanguage: lang,
+    url: canonical?.href || window.location.href,
+  });
 
   container.innerHTML = `
     <div class="recipe-title-block container">
@@ -463,24 +708,44 @@ function renderRecipeDetail() {
             <label id="recipeScaleLabel" for="recipeScale">${t("recipe_scale_label")}</label>
             <div class="recipe-scale-stepper">
               <button type="button" class="recipe-scale-step" data-scale-step="-0.5" aria-label="${t("recipe_scale_down")}">−</button>
-              <input id="recipeScale" type="number" min="0.25" max="10" step="0.25" value="1" aria-labelledby="recipeScaleLabel">
+              <input id="recipeScale" type="number" min="0.25" max="10" step="0.25" value="${initialScale}" aria-labelledby="recipeScaleLabel">
               <span class="recipe-scale-unit" aria-hidden="true">×</span>
               <button type="button" class="recipe-scale-step" data-scale-step="0.5" aria-label="${t("recipe_scale_up")}">+</button>
             </div>
             <p class="recipe-scale-hint">${t("recipe_scale_hint")}</p>
           </div>
           <ul>
-            ${content.ingredients.map((i) => `<li><label class="ingredient-check"><input type="checkbox"><span>${escapeHTML(i)}</span></label></li>`).join("")}
+            ${content.ingredients.map((i, index) => `<li><label class="ingredient-check"><input type="checkbox" data-ingredient-check="${index}"${checkedIngredients[index] ? " checked" : ""}><span>${escapeHTML(scaleIngredientText(i, initialScale, lang))}</span></label></li>`).join("")}
           </ul>
         </div>
 
         <div class="instructions">
           <h2>${t("recipe_instructions")}</h2>
+          <div class="step-progress">
+            <p id="recipeStepProgress" role="status" aria-live="polite"></p>
+            <progress id="recipeProgressBar" max="${content.instructions.length}" value="0"></progress>
+          </div>
           <ol>
-            ${content.instructions.map((step) => `<li><p>${escapeHTML(step)}</p></li>`).join("")}
+            ${content.instructions.map((step, index) => `
+              <li class="recipe-step${completedSteps[index] ? " is-complete" : ""}">
+                <label class="step-complete-control"><input type="checkbox" data-step-complete="${index}"${completedSteps[index] ? " checked" : ""}><span class="visually-hidden">${t("recipe_step_done")}</span></label>
+                <p>${escapeHTML(step)}</p>
+                ${stepTimers[index] ? `<button class="step-timer-button" type="button" data-step-timer="${stepTimers[index]}" data-timer-label="${escapeHTML(`${content.title} · ${t("cooking_step_counter").replace("{current}", index + 1).replace("{total}", content.instructions.length)}`)}">${t("timer_start").replace("{time}", formatTimerDurationLabel(stepTimers[index], lang))}</button>` : ""}
+              </li>
+            `).join("")}
           </ol>
         </div>
       </div>
+
+      ${stepTimers.some(Boolean) || getActiveTimers().length ? `
+        <section class="timer-dock">
+          <button class="recipe-action" id="timerPanelToggle" type="button">${t("timer_title")}</button>
+          <div class="timer-panel" id="timerPanel" hidden>
+            <h2>${t("timer_title")}</h2>
+            <ul id="timerList"></ul>
+          </div>
+        </section>
+      ` : ""}
 
       <a class="back-link" href="${categoryBackHref}">${t("recipe_back_to")}</a>
     </div>
@@ -510,9 +775,32 @@ function renderRecipeDetail() {
     content.ingredients.forEach((ingredient, index) => {
       ingredientLabels[index].textContent = scaleIngredientText(ingredient, multiplier, lang);
     });
+    saveCurrentRecipeState();
+  };
+
+  const saveCurrentRecipeState = () => {
+    saveRecipeState(recipe.id, {
+      scale: Number(scaleInput.value) || 1,
+      ingredients: [...container.querySelectorAll("[data-ingredient-check]")].map((checkbox) => checkbox.checked),
+      completedSteps: [...container.querySelectorAll("[data-step-complete]")].map((checkbox) => checkbox.checked),
+    });
+  };
+
+  const updateStepProgress = () => {
+    const checkboxes = [...container.querySelectorAll("[data-step-complete]")];
+    const done = checkboxes.filter((checkbox) => checkbox.checked).length;
+    container.querySelector("#recipeStepProgress").textContent = t("recipe_progress")
+      .replace("{done}", done)
+      .replace("{total}", checkboxes.length);
+    container.querySelector("#recipeProgressBar").value = done;
+    checkboxes.forEach((checkbox) => checkbox.closest(".recipe-step").classList.toggle("is-complete", checkbox.checked));
+    saveCurrentRecipeState();
   };
 
   scaleInput.addEventListener("input", updateIngredientScale);
+  container.querySelectorAll("[data-ingredient-check]").forEach((checkbox) => checkbox.addEventListener("change", saveCurrentRecipeState));
+  container.querySelectorAll("[data-step-complete]").forEach((checkbox) => checkbox.addEventListener("change", updateStepProgress));
+  updateStepProgress();
   container.querySelectorAll(".recipe-scale-step").forEach((button) => {
     button.addEventListener("click", () => {
       const current = Number(scaleInput.value) || 1;
@@ -535,6 +823,20 @@ function renderRecipeDetail() {
     addRecipeToShoppingList(recipe, Number(scaleInput.value) || 1);
     event.currentTarget.querySelector("span").textContent = t("shopping_added");
   });
+
+  container.querySelectorAll("[data-step-timer]").forEach((button) => {
+    button.addEventListener("click", () => startCookingTimer(Number(button.dataset.stepTimer), button.dataset.timerLabel));
+  });
+  container.querySelector("#timerPanelToggle")?.addEventListener("click", () => {
+    const panel = container.querySelector("#timerPanel");
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) renderTimerPanel();
+  });
+  if (container.querySelector("#timerPanel")) {
+    container.querySelector("#timerPanel").hidden = getActiveTimers().length === 0;
+    renderTimerPanel();
+    setupTimerUpdates();
+  }
 
   const cookingDialog = container.querySelector("#cookingMode");
   const cookingProgress = container.querySelector("#cookingProgress");
@@ -582,6 +884,53 @@ function categoryEyebrowKey(category) {
   }[category] || "nav_home";
 }
 
+function setupRandomRecipe() {
+  const button = document.getElementById("randomRecipe");
+  const result = document.getElementById("randomRecipeResult");
+  if (!button || !result) return;
+  button.addEventListener("click", () => {
+    const recipe = RECIPES[Math.floor(Math.random() * RECIPES.length)];
+    const content = getRecipeContent(recipe, getCurrentLang());
+    result.innerHTML = `<a href="recipe.html?id=${encodeURIComponent(recipe.id)}">${escapeHTML(content.title)} →</a>`;
+  });
+}
+
+function setupLocalClock() {
+  const clock = document.getElementById("localClock");
+  if (!clock) return;
+  const locales = { sr: "sr-Latn-RS", en: "en-GB", fi: "fi-FI" };
+  const update = () => {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = new Intl.DateTimeFormat(locales[getCurrentLang()] || locales.sr, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(now);
+  };
+  window.localClockUpdate = update;
+  update();
+  window.setInterval(update, 60000);
+}
+
+function setupBackToTop() {
+  const button = document.createElement("button");
+  button.id = "backToTop";
+  button.type = "button";
+  button.setAttribute("aria-label", t("back_to_top"));
+  button.title = t("back_to_top");
+  button.textContent = "↑";
+  button.hidden = true;
+  button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(button);
+  window.addEventListener("scroll", () => { button.hidden = window.scrollY < 480; }, { passive: true });
+}
+
+function registerServiceWorker() {
+  if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(() => {}));
+  }
+}
+
 /* -------------------------------------------------------------------------
    Page dispatch — runs the right render function for the current page
    ------------------------------------------------------------------------- */
@@ -590,8 +939,10 @@ function renderPageContent() {
   if (page === "main-dishes") renderRecipeGrid("main-dishes");
   if (page === "soups-sauces") renderRecipeGrid("soups-sauces");
   if (page === "desserts") renderRecipeGrid("desserts");
+  if (page === "all-recipes") renderRecipeGrid("all-recipes");
   if (page === "recipe") renderRecipeDetail();
   if (page === "shopping-list") renderShoppingList();
+  renderIngredientTags();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -599,6 +950,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNav();
   setupLangSwitch();
   setupRecipeGridControls();
+  setupRandomRecipe();
+  setupLocalClock();
+  setupBackToTop();
+  registerServiceWorker();
   renderPageContent();
 });
  

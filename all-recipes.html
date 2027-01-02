@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recepti — Bubina Livada</title>
+  <meta name="description" content="Abecedni indeks porodičnih recepata. Pretraži jela po nazivu, kategoriji ili sastojku.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://bubina-livada.onrender.com/all-recipes.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="all-recipes">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Bubina Livada">
+        <img class="logo-mark" src="images/favicon.svg" alt="" aria-hidden="true">
+        <span class="logo-text" data-i18n="siteName">Bubina Livada</span>
+      </a>
+      <button class="nav-toggle" aria-label="Meni" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html" data-nav="home" data-i18n="nav_home">Početna</a></li>
+          <li><a href="main-dishes.html" data-nav="main-dishes" data-i18n="nav_main">Glavna jela</a></li>
+          <li><a href="soup-and-sauces.html" data-nav="soups-sauces" data-i18n="nav_soups">Supe i jela na kašiku</a></li>
+          <li><a href="desserts.html" data-nav="desserts" data-i18n="nav_desserts">Deserti i slatkiši</a></li>
+          <li><a href="shopping-list.html" data-nav="shopping-list" data-i18n="nav_shopping">Lista za kupovinu</a></li>
+          <li><a href="about.html" data-nav="about" data-i18n="nav_about">Naša priča</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
+          <button type="button" data-lang="sr">SR</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="fi">FI</button>
+        </div>
+      </nav>
+    </div>
+    <div class="stitch-divider" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <div class="page-header container">
+      <h1 data-i18n="all_recipes_title">Abecedni indeks recepata</h1>
+      <p data-i18n="all_recipes_intro">Pronađi jelo po nazivu, kategoriji ili sastojku.</p>
+    </div>
+    <div class="container all-recipes-page">
+      <div class="recipe-toolbar recipe-toolbar--index">
+        <label class="recipe-search">
+          <span class="visually-hidden" data-i18n="recipe_search_label">Pretraži recepte</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="recipeSearch" type="search" data-i18n-placeholder="recipe_search_placeholder" placeholder="Pretraži po nazivu ili sastojku">
+        </label>
+        <label class="index-select-label">
+          <span class="visually-hidden" data-i18n="all_categories">Sve kategorije</span>
+          <select id="categoryFilter">
+            <option value="all" data-i18n="all_categories">Sve kategorije</option>
+            <option value="main-dishes" data-i18n="category_main_title">Glavna jela</option>
+            <option value="soups-sauces" data-i18n="category_soups_title">Supe, čorbe, sosovi i jela na kašiku</option>
+            <option value="desserts" data-i18n="category_desserts_title">Deserti, slatkiši i peciva</option>
+          </select>
+        </label>
+        <label class="recipe-search ingredient-filter">
+          <span class="visually-hidden" data-i18n="ingredient_filter_label">Filtriraj po sastojku</span>
+          <input id="recipeIngredientFilter" type="search" data-i18n-placeholder="ingredient_filter_placeholder" placeholder="npr. piletina, paradajz">
+        </label>
+        <button id="savedFilter" class="saved-filter" type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+          <span data-i18n="recipe_saved_only">Sačuvani</span>
+        </button>
+        <button id="clearRecipeFilters" class="recipe-action" type="button" data-i18n="clear_filters">Obriši filtere</button>
+        <span id="recipeCount" class="recipe-count" role="status" aria-live="polite"></span>
+      </div>
+      <section class="ingredient-tags" aria-labelledby="ingredientTagsTitle">
+        <h2 id="ingredientTagsTitle" data-i18n="popular_ingredients">Popularni sastojci</h2>
+        <div id="ingredientTags" class="ingredient-tag-list"></div>
+      </section>
+      <div id="recipeGrid" class="recipe-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stitch-divider stitch-divider--flip" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p class="footer-tribute" data-i18n="footer_tribute">Napravljeno sa ljubavlju, u sećanje na moju majku.</p>
+      <p class="footer-meta" data-i18n="footer_rights">Bubina Livada — porodični recepti</p>
+      <p class="footer-links"><a href="all-recipes.html" data-i18n="nav_all_recipes">Svi recepti</a></p>
+      <p class="footer-clock"><span data-i18n="footer_clock_label">Lokalno vreme</span>: <time id="localClock"></time></p>
+    </div>
+  </footer>
+  <script src="js/translations.js"></script>
+  <script src="js/recipes-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

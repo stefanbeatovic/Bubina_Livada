@@ -35,13 +35,16 @@ and the browser address.
 
 ### App features
 - Switch between Serbian, English, and Finnish from the header.
-- Search category recipes by name, description, or ingredient.
+- Search category recipes by name, description, or ingredient; use the alphabetical all-recipes index to filter by category, ingredient, or favorite status.
 - Save recipes in this browser and filter a category to show saved recipes.
-- Scale recipe quantities from 0.25× to 10×; numeric amounts scale while ratios and “to taste” items stay unchanged.
+- Save a recipe from its detail page; checked ingredients, completed cooking steps, and the selected scale are remembered across language switches.
+- Scale recipe quantities from 0.25× to 10×. Numeric amounts are parsed into amount, unit, and ingredient text for scaling and filtering; ratios stay unchanged and quantity ranges use their midpoint.
 - Add recipe ingredients to a persistent shopping list, check them off, and remove finished recipe groups.
-- Use cooking mode to follow one preparation step at a time.
+- Print the shopping list or use the browser print dialog to save it as a PDF.
+- Use cooking mode to follow preparation steps, track progress, and start multiple countdown timers directly from timed instructions.
 - See translated timing notes on recipes when the source provides explicit durations.
-- Check off ingredients while cooking, or print a recipe from its detail page.
+- Check off ingredients while cooking, print a recipe, see the local date and time, and jump back to the top on long pages.
+- Install the site as a PWA and revisit cached pages offline after the first visit.
 
 The portion multiplier scales written quantities. Exact conversion to a
 chosen serving count is not available yet because most recipes do not state
@@ -83,8 +86,10 @@ sections; if an English or Finnish translation is missing, the app falls
 back to the Serbian text and displays a notice.
 
 ### Current recipe collection
-The app currently contains 17 recipes: 9 main dishes, 4 soups, stews and sauces,
-and 4 desserts. The source document, **`Recepti - Stefan.pdf`**, is kept in the
+The app currently contains 24 recipes: 10 main dishes, 4 soups, stews and sauces,
+and 10 desserts. Seven complete recipes from the local **`Ideje.md`** reminder
+were translated and added. The unfinished title-only ideas remain local and
+were not published. The source document, **`Recepti - Stefan.pdf`**, is kept in the
 project root for reference. Recipes that appear only in its contents list
 or lack complete preparation instructions have not been added yet. The
 existing zucchini fritters and Proja entries are already represented in
@@ -100,7 +105,7 @@ Find the line you want to change and edit the text between the quotes.
 
 Worth personalizing early on:
 - `home_intro` — the paragraph on the home page under the title.
-- `about_p1`, `about_p2`, and `about_p3` — the story on the "Naša priča" /
+- `about_p1` through `about_p5` — the story on the "Naša priča" /
    "Our Story" page, written in Serbian, English, and Finnish.
 - `footer_tribute` — the line in the footer of every page.
 
@@ -120,9 +125,14 @@ replace that SVG while keeping its filename, then refresh the site.
 bubina-livada/
 ├── Recepti - Stefan.pdf   Source recipe document
 ├── bubina-livada.zip      Earlier project archive; the files in this folder are current
-├── .gitignore             Excludes local OS/editor files
+├── .gitignore             Excludes local OS/editor files and Ideje.md
+├── manifest.webmanifest   Installable PWA metadata
+├── service-worker.js      Offline app shell and static asset cache
+├── robots.txt             Search crawler instructions
+├── sitemap.xml            Search engine URL index
 ├── render.yaml            Render static-site deployment blueprint
 ├── index.html              Home page
+├── all-recipes.html        Alphabetical search, category and ingredient index
 ├── main-dishes.html        "Glavna jela" category page
 ├── soup-and-sauces.html    Soups, stews, sauces, and spoon dishes category page
 ├── shopping-list.html      Persistent shopping list
@@ -137,6 +147,7 @@ bubina-livada/
 │   └── app.js               Site logic (you shouldn't need to touch this)
 └── images/
    ├── favicon.svg          Bee emblem for the header and browser tab
+   ├── meadow-wheat.svg     Removable meadow and wheat illustration
    ├── home-table.jpg       Homepage food photograph
    ├── logo/                 Original artwork and logo notes
    └── recipes/              Put recipe photos here

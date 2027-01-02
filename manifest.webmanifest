@@ -1,0 +1,18 @@
+{
+  "name": "Bubina Livada",
+  "short_name": "Bubina Livada",
+  "description": "A family recipe book in Serbian, English, and Finnish.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#DDE1D8",
+  "theme_color": "#3D604B",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
