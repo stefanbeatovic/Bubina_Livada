@@ -16,6 +16,7 @@ const APP_FILES = [
   "./manifest.webmanifest",
   "./images/home-table.jpg",
   "./images/favicon.svg",
+  "./images/coat-of-arms-serbia.svg",
   "./images/meadow-wheat.svg"
 ];
 

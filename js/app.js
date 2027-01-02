@@ -14,20 +14,70 @@ const SAVED_RECIPES_KEY = "bl_saved_recipes";
 const SHOPPING_LIST_KEY = "bl_shopping_list";
 const RECIPE_STATE_PREFIX = "bl_recipe_state_";
 const ACTIVE_TIMERS_KEY = "bl_active_timers";
+const SCRIPT_STORAGE_KEY = "bl_sr_script";
 const DEFAULT_LANG = "sr"; // the site's main language
 
 function getCurrentLang() {
   return localStorage.getItem(LANG_STORAGE_KEY) || DEFAULT_LANG;
 }
 
+function getCurrentScript() {
+  return localStorage.getItem(SCRIPT_STORAGE_KEY) === "cyrillic" ? "cyrillic" : "latin";
+}
+
 function setCurrentLang(lang) {
   localStorage.setItem(LANG_STORAGE_KEY, lang);
+}
+
+const LATIN_TO_CYRILLIC = {
+  a: "а", b: "б", v: "в", g: "г", d: "д", đ: "ђ", e: "е", ž: "ж", z: "з",
+  i: "и", j: "ј", k: "к", l: "л", m: "м", n: "н", o: "о", p: "п", r: "р",
+  s: "с", t: "т", ć: "ћ", u: "у", f: "ф", h: "х", c: "ц", č: "ч", š: "ш",
+  A: "А", B: "Б", V: "В", G: "Г", D: "Д", Đ: "Ђ", E: "Е", Ž: "Ж", Z: "З",
+  I: "И", J: "Ј", K: "К", L: "Л", M: "М", N: "Н", O: "О", P: "П", R: "Р",
+  S: "С", T: "Т", Ć: "Ћ", U: "У", F: "Ф", H: "Х", C: "Ц", Č: "Ч", Š: "Ш",
+};
+
+const CYRILLIC_TO_LATIN = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", ђ: "đ", е: "e", ж: "ž", з: "z",
+  и: "i", ј: "j", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r",
+  с: "s", т: "t", ћ: "ć", у: "u", ф: "f", х: "h", ц: "c", ч: "č", ш: "š",
+  А: "A", Б: "B", В: "V", Г: "G", Д: "D", Ђ: "Đ", Е: "E", Ж: "Ž", З: "Z",
+  И: "I", Ј: "J", К: "K", Л: "L", М: "M", Н: "N", О: "O", П: "P", Р: "R",
+  С: "S", Т: "T", Ћ: "Ć", У: "U", Ф: "F", Х: "H", Ц: "C", Ч: "Č", Ш: "Š",
+  љ: "lj", њ: "nj", џ: "dž", Љ: "Lj", Њ: "Nj", Џ: "Dž",
+};
+
+function latinToSerbianCyrillic(text) {
+  const digraphs = { dž: "џ", Dž: "Џ", DŽ: "Џ", lj: "љ", Lj: "Љ", LJ: "Љ", nj: "њ", Nj: "Њ", NJ: "Њ" };
+  const protectedUnits = [];
+  const withProtectedUnits = String(text).replace(/(\d(?:[\d.,/–-]*\d)?\s*)(°C|kg|mg|ml|dl|cl|g|l)\b/gi, (match, quantity, unit) => {
+    const marker = `\u0000${protectedUnits.length}\u0000`;
+    protectedUnits.push(unit);
+    return `${quantity}${marker}`;
+  });
+  const converted = withProtectedUnits.replace(/DŽ|Dž|dž|LJ|Lj|lj|NJ|Nj|nj/g, (value) => digraphs[value])
+    .replace(/[A-Za-zČĆĐŠŽčćđšž]/g, (value) => LATIN_TO_CYRILLIC[value] || value);
+  return converted.replace(/\u0000(\d+)\u0000/g, (_, index) => protectedUnits[Number(index)]);
+}
+
+function serbianCyrillicToLatin(text) {
+  return String(text).replace(/[ЉљЊњЏџ]/g, (value) => CYRILLIC_TO_LATIN[value])
+    .replace(/[А-Яа-яЂђЈјЉљЊњЋћЏџ]/g, (value) => CYRILLIC_TO_LATIN[value] || value);
+}
+
+function useSerbianCyrillic() {
+  return getCurrentLang() === "sr" && getCurrentScript() === "cyrillic";
+}
+
+function toCurrentScript(text) {
+  return useSerbianCyrillic() ? latinToSerbianCyrillic(text) : text;
 }
 
 function t(key) {
   const lang = getCurrentLang();
   const dict = UI_STRINGS[lang] || UI_STRINGS[DEFAULT_LANG];
-  return dict[key] !== undefined ? dict[key] : UI_STRINGS[DEFAULT_LANG][key];
+  return toCurrentScript(dict[key] !== undefined ? dict[key] : UI_STRINGS[DEFAULT_LANG][key]);
 }
 
 function getSavedRecipeIds() {
@@ -80,7 +130,7 @@ function addRecipeToShoppingList(recipe, multiplier) {
    Apply translated text to every element marked with data-i18n="key"
    ------------------------------------------------------------------------- */
 function applyTranslations() {
-  document.documentElement.lang = getCurrentLang();
+  document.documentElement.lang = useSerbianCyrillic() ? "sr-Cyrl" : getCurrentLang() === "sr" ? "sr-Latn" : getCurrentLang();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     el.textContent = t(key);
@@ -88,6 +138,18 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
   });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+  });
+  document.querySelector(".logo")?.setAttribute("aria-label", t("siteName"));
+  document.querySelector(".nav-toggle")?.setAttribute("aria-label", t("nav_menu"));
+  document.querySelector(".lang-switch")?.setAttribute("aria-label", t("language_switch"));
+  document.querySelector(".script-switch")?.setAttribute("aria-label", t("script_select"));
+  const backToTop = document.getElementById("backToTop");
+  if (backToTop) {
+    backToTop.setAttribute("aria-label", t("back_to_top"));
+    backToTop.title = t("back_to_top");
+  }
   document.title = getPageTitle();
 }
 
@@ -143,18 +205,55 @@ function setupLangSwitch() {
       setCurrentLang(btn.getAttribute("data-lang"));
       // Re-render everything for the new language without a full reload.
       applyTranslations();
+      updateScriptSwitch();
       window.localClockUpdate?.();
-      const backToTop = document.getElementById("backToTop");
-      if (backToTop) {
-        backToTop.setAttribute("aria-label", t("back_to_top"));
-        backToTop.title = t("back_to_top");
-      }
       buttons.forEach((b) =>
         b.classList.toggle("active", b === btn)
       );
       renderPageContent();
     });
   });
+}
+
+function updateScriptSwitch() {
+  const group = document.querySelector(".script-switch");
+  if (!group) return;
+  group.hidden = getCurrentLang() !== "sr";
+  group.querySelectorAll("button[data-script]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.script === getCurrentScript());
+    button.setAttribute("aria-pressed", String(button.dataset.script === getCurrentScript()));
+  });
+}
+
+function setupScriptSwitch() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav || nav.querySelector(".script-switch")) return;
+  const group = document.createElement("div");
+  group.className = "script-switch";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", t("script_select"));
+  [
+    { script: "latin", label: "script_latin" },
+    { script: "cyrillic", label: "script_cyrillic" },
+  ].forEach(({ script, label }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.script = script;
+    button.dataset.i18n = label;
+    button.textContent = t(label);
+    button.setAttribute("aria-pressed", String(script === getCurrentScript()));
+    button.classList.toggle("active", script === getCurrentScript());
+    button.addEventListener("click", () => {
+      localStorage.setItem(SCRIPT_STORAGE_KEY, script);
+      applyTranslations();
+      updateScriptSwitch();
+      window.localClockUpdate?.();
+      renderPageContent();
+    });
+    group.appendChild(button);
+  });
+  nav.appendChild(group);
+  updateScriptSwitch();
 }
 
 /* -------------------------------------------------------------------------
@@ -171,9 +270,27 @@ function getRecipeContent(recipe, lang) {
   const hasTranslation = preferred && preferred.title && preferred.title.trim() !== "";
 
   if (hasTranslation) {
-    return { ...preferred, translated: true };
+    const content = { ...preferred, translated: true };
+    return lang === "sr" && useSerbianCyrillic()
+      ? {
+        ...content,
+        title: latinToSerbianCyrillic(content.title),
+        description: latinToSerbianCyrillic(content.description),
+        ingredients: content.ingredients.map(latinToSerbianCyrillic),
+        instructions: content.instructions.map(latinToSerbianCyrillic),
+      }
+      : content;
   }
-  return { ...fallback, translated: false };
+  const content = { ...fallback, translated: false };
+  return useSerbianCyrillic()
+    ? {
+      ...content,
+      title: latinToSerbianCyrillic(content.title),
+      description: latinToSerbianCyrillic(content.description),
+      ingredients: content.ingredients.map(latinToSerbianCyrillic),
+      instructions: content.instructions.map(latinToSerbianCyrillic),
+    }
+    : content;
 }
 
 // A simple, neutral placeholder icon (a plate + fork/knife line drawing)
@@ -248,7 +365,13 @@ function structureIngredientAmount(source) {
   return { source, prefix, amount, unit, name };
 }
 
-function scaleIngredientText(ingredient, multiplier, lang) {
+function scaleIngredientText(ingredient, multiplier, lang, normalized = false) {
+  if (/\d\s*:\s*\d/.test(ingredient)) return ingredient;
+  if (useSerbianCyrillic() && !normalized) {
+    return latinToSerbianCyrillic(
+      scaleIngredientText(serbianCyrillicToLatin(ingredient), multiplier, lang, true)
+    );
+  }
   const structured = structureIngredientAmount(ingredient);
   if (structured.amount === null || (multiplier === 1 && !/\d\s*[-–]\s*\d/.test(ingredient))) return ingredient;
   const match = ingredient.match(INGREDIENT_AMOUNT_PATTERN);
@@ -288,8 +411,8 @@ function renderRecipeGrid(category) {
   if (!grid) return;
 
   const lang = getCurrentLang();
-  const search = (document.getElementById("recipeSearch")?.value || "").trim().toLocaleLowerCase();
-  const ingredientSearch = (document.getElementById("recipeIngredientFilter")?.value || "").trim().toLocaleLowerCase();
+  const search = serbianCyrillicToLatin((document.getElementById("recipeSearch")?.value || "").trim()).toLocaleLowerCase();
+  const ingredientSearch = serbianCyrillicToLatin((document.getElementById("recipeIngredientFilter")?.value || "").trim()).toLocaleLowerCase();
   const activeTagIndex = document.getElementById("ingredientTags")?.dataset.activeTag;
   const activeTag = activeTagIndex === undefined ? null : INGREDIENT_TAGS[Number(activeTagIndex)];
   const selectedCategory = document.getElementById("categoryFilter")?.value || category || "all";
@@ -298,14 +421,15 @@ function renderRecipeGrid(category) {
   const items = RECIPES.filter((recipe) => {
     if ((selectedCategory !== "all" && recipe.category !== selectedCategory) || (savedOnly && !savedIds.has(recipe.id))) return false;
     const content = getRecipeContent(recipe, lang);
-    const allText = [content.title, content.description, ...content.ingredients].join(" ").toLocaleLowerCase();
+    const allText = serbianCyrillicToLatin([content.title, content.description, ...content.ingredients].join(" ")).toLocaleLowerCase();
     if (search && !allText.includes(search)) return false;
-    if (activeTag && !activeTag.match[lang].test(content.ingredients.join(" "))) return false;
+    const ingredientsLatin = serbianCyrillicToLatin(content.ingredients.join(" "));
+    if (activeTag && !activeTag.match[lang].test(ingredientsLatin)) return false;
     const ingredientTag = INGREDIENT_TAGS.find((tag) => tag[lang].toLocaleLowerCase() === ingredientSearch);
-    if (ingredientTag && !ingredientTag.match[lang].test(content.ingredients.join(" "))) return false;
+    if (ingredientTag && !ingredientTag.match[lang].test(ingredientsLatin)) return false;
     if (ingredientSearch && !ingredientTag && !content.ingredients.some((line) => {
       const structured = structureIngredientAmount(line);
-      return `${structured.name} ${line}`.toLocaleLowerCase().includes(ingredientSearch);
+      return serbianCyrillicToLatin(`${structured.name} ${line}`).toLocaleLowerCase().includes(ingredientSearch);
     })) return false;
     return true;
   }).sort((a, b) => getRecipeContent(a, lang).title.localeCompare(getRecipeContent(b, lang).title, lang));
@@ -386,7 +510,7 @@ function renderIngredientTags() {
   if (!container) return;
   const lang = getCurrentLang();
   container.innerHTML = INGREDIENT_TAGS.map((tag, index) =>
-    `<button class="ingredient-tag" type="button" data-ingredient-tag="${index}">${escapeHTML(tag[lang])}</button>`
+    `<button class="ingredient-tag" type="button" data-ingredient-tag="${index}">${escapeHTML(toCurrentScript(tag[lang]))}</button>`
   ).join("");
   container.querySelectorAll("[data-ingredient-tag]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -471,6 +595,7 @@ function renderShoppingList() {
    Recipe detail page
    ------------------------------------------------------------------------- */
 function parseStepDurationSeconds(step) {
+  step = serbianCyrillicToLatin(step);
   const minutePattern = "(?:minutes?|mins?|min|minuta|minut|minuti|minuuttia|minuutti)";
   const hourPattern = "(?:hours?|hrs?|h|sat|sata|sati|tunti|tuntia|tunnin)";
   const hours = step.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${hourPattern}(?:\\s*(?:i|and)?\\s*(\\d+)\\s*${minutePattern})?`, "i"));
@@ -640,7 +765,7 @@ function renderRecipeDetail() {
   const servingsHTML = recipe.servings
     ? `<span>${t("recipe_servings")}: ${escapeHTML(recipe.servings)}</span>`
     : "";
-  const timingNote = recipe.timeNotes?.[lang] || recipe.timeNotes?.sr;
+  const timingNote = toCurrentScript(recipe.timeNotes?.[lang] || recipe.timeNotes?.sr || "");
   const timingHTML = timingNote
     ? `<span>${t("recipe_time_notes")}: ${escapeHTML(timingNote)}</span>`
     : "";
@@ -666,7 +791,7 @@ function renderRecipeDetail() {
     recipeCategory: t(categoryEyebrowKey(recipe.category)),
     recipeIngredient: content.ingredients,
     recipeInstructions: content.instructions.map((text) => ({ "@type": "HowToStep", text })),
-    inLanguage: lang,
+    inLanguage: document.documentElement.lang,
     url: canonical?.href || window.location.href,
   });
 
@@ -898,11 +1023,12 @@ function setupRandomRecipe() {
 function setupLocalClock() {
   const clock = document.getElementById("localClock");
   if (!clock) return;
-  const locales = { sr: "sr-Latn-RS", en: "en-GB", fi: "fi-FI" };
   const update = () => {
     const now = new Date();
     clock.dateTime = now.toISOString();
-    clock.textContent = new Intl.DateTimeFormat(locales[getCurrentLang()] || locales.sr, {
+    const lang = getCurrentLang();
+    const locale = lang === "sr" ? (useSerbianCyrillic() ? "sr-Cyrl-RS" : "sr-Latn-RS") : lang === "fi" ? "fi-FI" : "en-GB";
+    clock.textContent = new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(now);
@@ -949,6 +1075,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTranslations();
   setupNav();
   setupLangSwitch();
+  setupScriptSwitch();
   setupRecipeGridControls();
   setupRandomRecipe();
   setupLocalClock();

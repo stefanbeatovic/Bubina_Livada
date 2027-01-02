@@ -617,6 +617,21 @@ button {
   font-size: 1.05rem;
   color: var(--color-ink-soft);
 }
+.about-emblem {
+  float: right;
+  width: 118px;
+  margin: 0 0 24px 32px;
+  text-align: center;
+}
+.about-emblem img {
+  width: auto;
+  height: 148px;
+  margin: 0 auto 10px;
+  filter: grayscale(1) contrast(1.12);
+  opacity: 0.78;
+}
+.about-emblem figcaption { color: var(--color-ink-soft); font-size: 0.7rem; line-height: 1.45; }
+.about-emblem figcaption a { display: inline-block; margin-top: 4px; text-decoration: underline; text-underline-offset: 2px; }
 .about-content h2 {
   margin-top: 40px;
   font-size: 1.4rem;
@@ -1136,6 +1151,28 @@ main { flex: 1; }
   border-color: rgba(36, 52, 44, 0.16);
 }
 .lang-switch button.active { background: var(--color-ink); }
+.script-switch {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(36, 52, 44, 0.16);
+  border-radius: 999px;
+  background: rgba(245, 242, 233, 0.72);
+}
+.script-switch[hidden] { display: none; }
+.script-switch button {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.script-switch button.active { background: var(--color-ink); color: var(--color-surface); }
+.about-emblem { width: 112px; }
 
 .home-hero {
   position: relative;
@@ -1448,6 +1485,9 @@ body[data-page="recipe"] #backToTop { bottom: 86px; }
 }
 
 @media (max-width: 600px) {
+  .about-emblem { float: none; width: 100%; margin: 0 auto 26px; }
+  .about-emblem img { height: 128px; }
+  .about-emblem figcaption { max-width: 260px; margin: 0 auto; }
   .home-category-section .category-grid { padding-bottom: 32px; }
   .home-discovery { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding-top: 32px; padding-bottom: 20px; }
   .meadow-mark { width: 52px; height: 54px; }

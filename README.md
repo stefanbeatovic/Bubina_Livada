@@ -34,7 +34,7 @@ and the browser address.
    you save a change.
 
 ### App features
-- Switch between Serbian, English, and Finnish from the header.
+- Switch between Serbian, English, and Finnish from the header. Serbian can be displayed in Latin or Cyrillic, with the choice remembered in this browser; search and ingredient filters work in either script.
 - Search category recipes by name, description, or ingredient; use the alphabetical all-recipes index to filter by category, ingredient, or favorite status.
 - Save recipes in this browser and filter a category to show saved recipes.
 - Save a recipe from its detail page; checked ingredients, completed cooking steps, and the selected scale are remembered across language switches.
@@ -45,6 +45,7 @@ and the browser address.
 - See translated timing notes on recipes when the source provides explicit durations.
 - Check off ingredients while cooking, print a recipe, see the local date and time, and jump back to the top on long pages.
 - Install the site as a PWA and revisit cached pages offline after the first visit.
+- See the Serbian lesser coat of arms on the About page; its official government source and public-domain status are linked beside the illustration.
 
 The portion multiplier scales written quantities. Exact conversion to a
 chosen serving count is not available yet because most recipes do not state
@@ -147,6 +148,7 @@ bubina-livada/
 │   └── app.js               Site logic (you shouldn't need to touch this)
 └── images/
    ├── favicon.svg          Bee emblem for the header and browser tab
+   ├── coat-of-arms-serbia.svg Official lesser coat of arms, sourced from Serbia's government material
    ├── meadow-wheat.svg     Removable meadow and wheat illustration
    ├── home-table.jpg       Homepage food photograph
    ├── logo/                 Original artwork and logo notes
